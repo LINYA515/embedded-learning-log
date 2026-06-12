@@ -89,12 +89,10 @@ a:hover, a:link, a:visited, a:active, a:focus {
   background: radial-gradient(white, #d8eaff);
   z-index: 9999;
   display: flex; align-items: center; justify-content: center;
-  opacity: 1;
-  pointer-events: all;
+  animation: hide-loading .01s 1.8s forwards;
 }
-#zyyo-loading.hide {
-  opacity: 0;
-  pointer-events: none;
+@keyframes hide-loading {
+  to { opacity: 0; pointer-events: none; }
 }
 #zyyo-loading-center {
   width: 120px; height: 120px;
@@ -1673,25 +1671,6 @@ footer p { margin: 2px 0; }
 </button>
 
 <script>
-/* ===== Loading ===== */
-(function() {
-  var el = document.getElementById('zyyo-loading');
-  var hidden = false;
-  function hide() {
-    if (hidden) return;
-    hidden = true;
-    el.classList.add('hide');
-    setTimeout(function() { el.style.display = 'none'; }, 500);
-  }
-  if (document.readyState === 'interactive' || document.readyState === 'complete') {
-    setTimeout(hide, 100);
-  } else {
-    document.addEventListener('DOMContentLoaded', function() { setTimeout(hide, 100); });
-  }
-  window.addEventListener('load', function() { hide(); });
-  setTimeout(hide, 2000);
-})();
-
 /* ===== Theme Switch ===== */
 (function() {
   var html = document.documentElement;
