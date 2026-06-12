@@ -89,9 +89,12 @@ a:hover, a:link, a:visited, a:active, a:focus {
   background: radial-gradient(white, #d8eaff);
   z-index: 9999;
   display: flex; align-items: center; justify-content: center;
-  transition: opacity .5s ease, visibility 0s linear .5s;
+  pointer-events: none;
+  animation: hide-loading .01s 1.8s forwards;
 }
-#zyyo-loading.hide { opacity: 0; visibility: hidden; }
+@keyframes hide-loading {
+  to { opacity: 0; visibility: hidden; }
+}
 #zyyo-loading-center {
   width: 120px; height: 120px;
   border-radius: 50%;
@@ -871,9 +874,10 @@ footer p { margin: 2px 0; }
   display: flex; align-items: center; justify-content: center;
   visibility: hidden;
   opacity: 0;
+  pointer-events: none;
   transition: opacity .3s ease, visibility .3s ease;
 }
-.tc.active { visibility: visible; opacity: 1; }
+.tc.active { visibility: visible; opacity: 1; pointer-events: auto; }
 .tc-main {
   max-width: 90vw; max-height: 90vh;
   border-radius: 12px;
@@ -945,11 +949,15 @@ footer p { margin: 2px 0; }
   position: fixed;
   width: 100px;
   height: 100px;
-  z-index: 9990;
-  left: 50px;
+  z-index: 9997;
+  right: 50px;
   bottom: 50px;
+  left: auto;
   display: flex;
   cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 #pet.dragging { cursor: grabbing; }
 #pet img {
@@ -958,6 +966,7 @@ footer p { margin: 2px 0; }
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
+  -webkit-user-select: none;
 }
 </style>
 </head>
@@ -1700,11 +1709,11 @@ skillBars.forEach(function(b) { skillObserver.observe(b); });
 
 /* ===== Desktop Pet (Max) ===== */
 (function() {
-  // Pet state
+  // Pet state — tracks distance from right edge
   var pet = {
-    x: 50,
-    y: 50,
-    vx: 1,
+    right: 50,   // distance from right edge (px)
+    top: 50,     // distance from bottom edge (px)
+    vx: 1,       // horizontal speed
     vy: 0
   };
 
@@ -1731,6 +1740,8 @@ skillBars.forEach(function(b) { skillObserver.observe(b); });
   var dragTime = null;
   var petTimer = null;
   var action = 'stand';
+  var isDragging = false;
+  var diffX = 0, diffY = 0;
 
   // Build weighted action list
   var actionList = Object.keys(actions).map(function(key) {
@@ -1766,105 +1777,120 @@ skillBars.forEach(function(b) { skillObserver.observe(b); });
     if (!frames || frames.length === 0) return;
     var frameIndex = Math.floor(Date.now() / 100) % frames.length;
     var img = frames[frameIndex];
-    if (img && img.src) {
+    if (img && img.src && petImg.src !== img.src) {
       petImg.src = img.src;
     }
   }
 
   function updatePet() {
-    pet.x += pet.vx;
-    if (pet.x < 0) action = 'walkright';
-    if (pet.x + petDiv.clientWidth > window.innerWidth) action = 'walkleft';
-    petDiv.style.left = pet.x + 'px';
-    petDiv.style.bottom = pet.y + 'px';
+    pet.right -= pet.vx;
+    if (pet.right < 0) action = 'walkleft';
+    if (pet.right + petDiv.offsetWidth > window.innerWidth) action = 'walkright';
+    petDiv.style.right = pet.right + 'px';
+    petDiv.style.bottom = pet.top + 'px';
   }
 
   // Position the pet
   var petDiv = document.getElementById('pet');
-  petDiv.style.left = pet.x + 'px';
-  petDiv.style.bottom = pet.y + 'px';
   var petImg = document.getElementById('pet-img');
+  petDiv.style.right = pet.right + 'px';
+  petDiv.style.bottom = pet.top + 'px';
   petImg.style.pointerEvents = 'none';
+  petImg.draggable = false;
 
-  // Drag handling
-  var isDragging = false;
-  var diffX = 0, diffY = 0;
-
-  petDiv.addEventListener('mousedown', function(event) {
-    action = '';
-    if (petTimer) clearInterval(petTimer);
-    if (event.target === petDiv) {
-      isDragging = true;
-      petDiv.classList.add('dragging');
-      diffX = event.clientX - petDiv.offsetLeft;
-      diffY = event.clientY - petDiv.offsetTop;
-      dragTime = setInterval(function() { drawPet(DragFrames); }, 100);
-    }
-  });
-
-  // Touch support
-  petDiv.addEventListener('touchstart', function(event) {
-    action = '';
-    if (petTimer) clearInterval(petTimer);
-    var t = event.touches[0];
+  // Drag handling — accept clicks on pet div or any child
+  function startDrag(clientX, clientY) {
     isDragging = true;
     petDiv.classList.add('dragging');
-    diffX = t.clientX - petDiv.offsetLeft;
-    diffY = t.clientY - petDiv.offsetTop;
+    var rect = petDiv.getBoundingClientRect();
+    diffX = clientX - rect.left;
+    diffY = clientY - rect.top;
+    action = '';
+    if (petTimer) clearInterval(petTimer);
+    if (dragTime) clearInterval(dragTime);
     dragTime = setInterval(function() { drawPet(DragFrames); }, 100);
+  }
+
+  function onDrag(clientX, clientY) {
+    if (!isDragging) return;
+    var rect = petDiv.getBoundingClientRect();
+    var newLeft = clientX - diffX;
+    var newTop = clientY - diffY;
+    var maxLeft = window.innerWidth - petDiv.offsetWidth;
+    var maxTop = window.innerHeight - petDiv.offsetHeight;
+    newLeft = Math.max(0, Math.min(maxLeft, newLeft));
+    newTop = Math.max(0, Math.min(maxTop, newTop));
+    petDiv.style.left = newLeft + 'px';
+    petDiv.style.right = 'auto';
+    petDiv.style.top = newTop + 'px';
+    petDiv.style.bottom = 'auto';
+  }
+
+  function endDrag() {
+    if (!isDragging) return;
+    isDragging = false;
+    petDiv.classList.remove('dragging');
+    if (dragTime) clearInterval(dragTime);
+    action = 'stand';
+    // Sync state with new position
+    var rect = petDiv.getBoundingClientRect();
+    pet.right = window.innerWidth - rect.right;
+    pet.top = window.innerHeight - rect.bottom;
+    // Restart action timer
+    petTimer = setInterval(function() { action = randomAction(); }, 3000);
+    drawPet(fallingFrames);
+  }
+
+  petDiv.addEventListener('mousedown', function(event) {
+    event.preventDefault();
+    startDrag(event.clientX, event.clientY);
+  });
+
+  petDiv.addEventListener('touchstart', function(event) {
+    var t = event.touches[0];
+    startDrag(t.clientX, t.clientY);
     event.preventDefault();
   }, { passive: false });
 
   document.addEventListener('mousemove', function(event) {
-    if (isDragging) {
-      pet.x = event.clientX - diffX;
-      pet.y = event.clientY - diffY;
-      petDiv.style.left = pet.x + 'px';
-      petDiv.style.top = pet.y + 'px';
-    }
+    onDrag(event.clientX, event.clientY);
   });
 
   document.addEventListener('touchmove', function(event) {
     if (isDragging) {
       var t = event.touches[0];
-      pet.x = t.clientX - diffX;
-      pet.y = t.clientY - diffY;
-      petDiv.style.left = pet.x + 'px';
-      petDiv.style.top = pet.y + 'px';
+      onDrag(t.clientX, t.clientY);
       event.preventDefault();
     }
   }, { passive: false });
 
-  function onDrop() {
-    if (!isDragging) return;
-    isDragging = false;
-    petDiv.classList.remove('dragging');
-    if (ttt) clearInterval(ttt);
-    if (dragTime) clearInterval(dragTime);
-    action = 'stand';
-    petTimer = setInterval(function() { action = randomAction(); }, 3000);
-    if (pet.y < 0 || pet.y + petDiv.clientHeight > window.innerHeight || pet.x + petDiv.clientWidth > window.innerWidth || pet.x < 0) {
-      pet.x = 500; pet.y = 500;
-      petDiv.style.left = '500px';
-      petDiv.style.top = '500px';
-    }
-    drawPet(fallingFrames);
-  }
-
-  document.addEventListener('mouseup', onDrop);
-  document.addEventListener('touchend', onDrop);
+  document.addEventListener('mouseup', endDrag);
+  document.addEventListener('touchend', endDrag);
+  document.addEventListener('touchcancel', endDrag);
 
   // Start action timer
   petTimer = setInterval(function() { action = randomAction(); }, 3000);
 
+  // Click on pet for a fun reaction
+  petDiv.addEventListener('click', function(event) {
+    if (!isDragging) {
+      action = 'kiss';
+      setTimeout(function() { action = 'stand'; }, 2000);
+    }
+  });
+
   // Main loop
   function loop() {
+    if (isDragging) {
+      requestAnimationFrame(loop);
+      return;
+    }
     if (action === 'walkleft') {
-      pet.vx = -0.5;
+      pet.vx = 0.5;
       updatePet();
       drawPet(LeftwalkFrames);
     } else if (action === 'walkright') {
-      pet.vx = 0.5;
+      pet.vx = -0.5;
       updatePet();
       drawPet(RightwalkFrames);
     } else if (action === 'fish') {
@@ -1873,7 +1899,7 @@ skillBars.forEach(function(b) { skillObserver.observe(b); });
       drawPet(kissFrames);
     } else if (action === 'sleep') {
       drawPet(sleepFrames);
-    } else if (action === 'stand') {
+    } else {
       drawPet(standFrames);
     }
     requestAnimationFrame(loop);
