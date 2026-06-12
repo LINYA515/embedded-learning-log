@@ -352,7 +352,14 @@
       .hero-actions{flex-direction:column;align-items:center}
       .btn{width:100%;justify-content:center}
     }
-  </style>
+  
+    .code-block{background:#1e293b;color:#e2e8f0;padding:var(--s-4) var(--s-5);font-family:var(--font-mono);font-size:.82rem;line-height:1.9;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+
+    .sub-section .code-block{border-radius:0 0;margin:0}
+    .accordion-panel .code-block{margin:0;border-radius:0}
+
+    .code-block{background:#1e293b;color:#e2e8f0;padding:var(--s-4) var(--s-5);font-family:var(--font-mono);font-size:.82rem;line-height:1.9;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+</style>
 </head>
 <body>
 
@@ -414,9 +421,13 @@
         </div>
       </div>
       <div class="card-body">
-        <p>你好！我是 <strong>xxx</strong>，一名对创客文化充满热情的学习者，目前正在修读《从代码到实物》课程。本课程依托于创客空间，自 2013 年冬季创立至今已有 12 年历史，最初通过工作坊形式开展活动，后发展为微课程，最终于 2016 年正式开课，至今已走过 10 年教学历程。</p>
-        <p>我希望通过本课程掌握从想法到实物的完整流程——包括 <strong>嵌入式开发</strong>、<strong>3D 设计</strong>、<strong>电子焊接</strong>、<strong>PCB 设计</strong> 等当代造物技术，提升动手能力和跨学科思维能力。正如课程前言所说："一名真正的创新者（创客），一个人就是一个跨学科小团队。"</p>
-        <div class="media-box">📷 个人照片 / 头像（可替换为实际图片）</div>
+        <p>你好！我是 <strong>LINYA515</strong>，一名对创客文化充满热情的探索者，目前正学习课程《从代码到实物》。这门课程依托于创客空间——自 2013 年冬季创立以来，这里已走过 12 个年头，从最初的周末工作坊，到系统的微课程，再到 2016 年正式成为一门完整的本科课程，十年来陪伴了无数像我一样的学生，从零开始踏上造物之旅。</p>
+        <p>在接触创客之前，我总觉得"造东西"是工程师或艺术家的专利。但当我第一次走进创客空间，看到学长用 3D 打印机把脑海中的模型变成实体、用烙铁和电路板搭建出能动的装置时，我意识到：<strong>创客精神的核心不是专业背景，而是把想法变为现实的行动力</strong>。</p>
+        <p>我希望在这门课程中，完整经历从灵感到原型的全过程——掌握 <strong>嵌入式开发</strong> 赋予作品"大脑"，用 <strong>3D 设计</strong> 塑造外形，以 <strong>电子焊接</strong> 连接血脉，借 <strong>PCB 设计</strong> 搭建骨架。正如课程前言所说："一名真正的创新者（创客），一个人就是一个跨学科小团队。"我期待在这场跨学科的实践中，发现那个能亲手造物、能解决问题的自己。</p>
+        
+        <div style="margin:16px 0">
+          <p style="text-align:center;font-size:.85rem;color:var(--c-muted);margin-top:8px">创客空间</p>
+        </div>
       </div>
     </section>
 
@@ -508,18 +519,52 @@
 
         <div class="sub-section">
           <h4>⚙️ 实战操作</h4>
-          <p><strong>安装 Git（Windows）：</strong> 从国内镜像 <a href="https://registry.npmmirror.com/binary.html?path=git-for-windows/" target="_blank">npmmirror</a> 下载最新版安装包，安装时在 PATH 环境步骤务必选择 "Git from the command line"。安装完成后运行 <code>git --version</code> 验证。</p>
-          <p><strong>基础配置：</strong></p>
+          
+          <p><strong>安装 Git（Windows）：</strong></p>
+          <p>从国内镜像下载最新版安装包，推荐步骤如下：</p>
+          <div class="code-block">
+# 1. 访问国内镜像站，选择最新版本<br>
+# 地址：https://registry.npmmirror.com/binary.html?path=git-for-windows/<br>
+# 找到版本号最大的文件夹（如 v2.47.1.windows.2/）<br>
+# 64位电脑下载：Git-2.47.1.2-64-bit.exe<br>
+# 32位电脑下载：Git-2.47.1.2-32-bit.exe<br>
+<br>
+# 2. 双击 .exe 安装，关键步骤选择：<br>
+#    PATH 环境 → 选择第二个选项：<br>
+#    "Git from the command line and also from 3rd-party software"<br>
+<br>
+# 3. 验证安装<br>
+git --version
+          </div>
+          <p><strong>安装 Git（macOS）：</strong></p>
+          <p>macOS 通常自带 Git，但版本较旧。推荐通过 Homebrew 安装最新版：</p>
+          <div class="code-block">
+# 先安装 Homebrew（如未安装）<br>
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"<br>
+<br>
+# 通过 Homebrew 安装 Git<br>
+brew install git<br>
+<br>
+# 验证安装<br>
+git --version
+          </div>
+          <p>如果没有 Homebrew，也可以直接下载 <a href="https://git-scm.com/download/mac" target="_blank">Git 官方 macOS 安装包</a>，或使用 Xcode Command Line Tools：<code>xcode-select --install</code>。</p>
+          
+          <p><strong>基础配置（所有系统通用）：</strong></p>
           <div class="code-block">
 git config --global user.name "你的姓名"<br>
 git config --global user.email "你的邮箱@example.com"
           </div>
+          <p>配置完成后可用 <code>git config --global user.name</code> 和 <code>git config --global user.email</code> 验证。</p>
+          
           <p><strong>建立远程仓库：</strong> 在 <a href="https://gitee.com" target="_blank">Gitee.com</a> 注册账号 → 点击「+」→「新建仓库」→ 填写仓库名称 → 勾选 README 初始化 → 创建。</p>
+          
           <p><strong>克隆到本地：</strong></p>
           <div class="code-block">
 git clone https://gitee.com/用户名/仓库名.git<br>
 cd 仓库名
           </div>
+          
           <p><strong>日常开发流程：</strong></p>
           <div class="code-block">
 git status        # 查看文件状态<br>
@@ -527,6 +572,17 @@ git add .         # 暂存所有更改<br>
 git commit -m "修改说明"  # 提交版本<br>
 git push          # 推送到远程仓库<br>
 git pull          # 拉取远程更新
+          </div>
+          
+          <p><strong>常用命令速查：</strong></p>
+          <div class="code-block">
+git log --oneline          # 查看提交历史（简洁模式）<br>
+git branch                 # 查看本地分支<br>
+git checkout -b 新分支名    # 创建并切换到新分支<br>
+git merge 分支名            # 合并指定分支到当前分支<br>
+git diff                   # 查看工作区与暂存区的差异<br>
+git reset --hard HEAD^     # 回退到上一个版本（慎用）<br>
+git remote -v              # 查看远程仓库地址
           </div>
         </div>
 
@@ -545,7 +601,6 @@ git pull          # 拉取远程更新
           </div>
         </div>
 
-        <div class="media-box">📸 Git 操作截图 / Gitee 仓库截图</div>
       </div>
     </section>
 
@@ -559,16 +614,130 @@ git pull          # 拉取远程更新
         </div>
       </div>
       <div class="card-body">
-        <p>3D 设计是使用计算机辅助设计（CAD）软件创建三维模型的过程。常用的建模软件包括 <strong>Fusion 360</strong>、<strong>Tinkercad</strong>、<strong>Blender</strong> 等。</p>
-        <p>3D 打印则将这些数字模型转化为实物。它是一种增材制造技术，通过逐层堆叠材料来构建物体。</p>
-        <p><strong>学习要点：</strong></p>
-        <ul class="bullet-list">
-          <li>草图绘制与拉伸、旋转等基础操作</li>
-          <li>装配体设计与配合关系</li>
-          <li>切片软件参数设置（层高、填充率、支撑等）</li>
-          <li>打印机调试与常见问题处理</li>
-        </ul>
-        <div class="media-box">📐 3D 模型截图 / 打印成品照片</div>
+
+        <p>3D 建模是当代通用的工程语言。无论你是做产品、做内容还是做研究，掌握这种语言并用之表达和交流已成为基础能力。在工程制造体系中，工具软件普遍接受 3D 模型——如果我们要使用现代工具来创造实物，那么 3D 建模是必须具备的一种技能。</p>
+        <p>3D 打印（增材制造）则将数字模型转化为实体物件，通过逐层堆积材料的方式构建三维物体。它的核心流程是：<strong>三维建模 → 切片处理 → 打印准备 → 增材制造 → 后处理</strong>。</p>
+
+        <div class="sub-section">
+          <h4>📐 建模工具：SolveSpace</h4>
+          <p>本课程使用 <strong>SolveSpace</strong> 进行 3D 建模。这是一款开源的参数化 CAD 软件，体积小巧、绿色免安装，非常适合快速绘制精确零件和进行机构仿真。</p>
+          <p><strong>下载安装（SolveSpace-OpenMP 3.2）：</strong></p>
+          <div class="code-block">
+# 官网：https://solvespace.com<br>
+# 1. 访问 solvespace.com → 点击 "Download"<br>
+# 2. 选 "Windows (portable zip)" 或对应系统版本<br>
+# 3. 解压到任意位置（如 D:\Tools\Solvespace\）<br>
+# 4. 双击 solvespace.exe 启动<br>
+# 5.（可选）右键 → 发送到桌面快捷方式
+          </div>
+          <p><strong>SolveSpace 界面特色：</strong></p>
+          <ul class="bullet-list">
+            <li><strong>顶部工具栏</strong>：文件操作、视图控制、显示模式切换</li>
+            <li><strong>左侧工具栏</strong>：绘图工具（直线、矩形、圆、圆弧）、约束工具（距离、角度、平行、垂直、相切）、组操作（拉伸、旋转、布尔运算）</li>
+            <li><strong>主绘图区</strong>：黑色背景（可自定义），左下角有红(X)、绿(Y)、蓝(Z)三色坐标指示器</li>
+            <li><strong>右侧面板</strong>：组列表历史树、自由度(DOF)指示、选中对象属性</li>
+          </ul>
+          <p><strong>基础操作：</strong></p>
+          <ul class="bullet-list">
+            <li>左键：选择、拖动</li>
+            <li>右键：平移视图</li>
+            <li>中键：旋转视图</li>
+            <li>滚轮：缩放</li>
+            <li><code>W</code>：重置视图　<code>F</code>：适应窗口　<code>Ctrl+R</code>：重新生成（求解约束）</li>
+          </ul>
+          <p><strong>颜色含义：</strong>白色线条 = 当前活动组（正在编辑）；棕色线条 = 历史组（已完成的几何）；青色方块 = 未完全约束的自由度点。理想状态下，草图的自由度(DOF)应为 0，即完全约束。</p>
+          <p><strong>建模 → 导出：</strong>完成设计后，通过「文件 → 导出三角面模型」将零件保存为 <strong>STL 格式</strong>，这是 3D 打印的标准输入格式。</p>
+          <div class="media-box">
+            <p><strong>📺 视频教程</strong></p>
+            <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1qx4YeEE6z/" target="_blank">使用 SolveSpace 绘制象棋</a></p>
+            <p style="margin-top:4px"><a href="https://www.bilibili.com/video/BV1jvpgegETm/" target="_blank">SolveSpace 绘制 BTS7960 驱动保护壳</a></p>
+            <p style="margin-top:4px"><a href="https://www.bilibili.com/video/BV1r74Ye9Emh/" target="_blank">SolveSpace 导出三角面模型（STL 格式）</a></p>
+            <p style="margin-top:4px"><a href="https://www.bilibili.com/video/BV1DD4y1b7kL/" target="_blank">3 分钟，从 SolveSpace 三维建模到 3D 打印</a></p>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>🖨️ 切片与打印：Bambu Studio + A1 Mini</h4>
+          <p>得到 STL 模型后，需要经过<strong>切片（Slicing）</strong>将三维模型转换为打印机可执行的 G-code 指令集。本课程使用 <strong>Bambu Studio</strong> 作为切片软件，配合 <strong>拓竹 A1 Mini</strong> FDM 3D 打印机完成实物制造。</p>
+          <p><strong>Bambu Studio 下载与基本设置：</strong></p>
+          <div class="code-block">
+# 官网：https://bambulab.com/zh-cn/studio<br>
+# 1. 访问官网下载对应系统版本（Windows / macOS / Linux）<br>
+# 2. 安装并启动 Bambu Studio<br>
+# 3. 首次启动选择打印机型号：Bambu A1 Mini<br>
+# 4. 选择耗材类型：PLA（默认）/ PETG / TPU<br>
+# 5. 完成向导即可开始切片
+          </div>
+          <p><strong>切片关键参数：</strong></p>
+          <ul class="bullet-list">
+            <li><strong>层厚</strong>（0.08–0.28mm）：层厚越小，表面越光滑，打印时间越长</li>
+            <li><strong>填充密度</strong>（10–100%）：决定内部结构强度，普通外壳 15–20% 即可</li>
+            <li><strong>支撑结构</strong>：当模型存在悬空角度＞45° 时，需自动生成支撑</li>
+            <li><strong>壁厚/外壳层数</strong>：影响表面强度和外观</li>
+            <li><strong>打印速度</strong>：A1 Mini 最高支持 500mm/s，日常建议 200–300mm/s</li>
+          </ul>
+          <p><strong>从切片到打印的流程：</strong></p>
+          <ol class="step-list">
+            <li>将 SolveSpace 导出的 STL 文件拖入 Bambu Studio</li>
+            <li>调整模型摆放角度（减少支撑、提高表面质量）</li>
+            <li>选择合适的预设工艺（默认/精细/ draft 等）</li>
+            <li>点击「切片」生成预览，检查逐层动画</li>
+            <li>确认无误后，通过网络（LAN/WiFi）或 SD 卡发送至 A1 Mini</li>
+            <li>打印机自动调平、预热、擦拭喷嘴后开始打印</li>
+          </ol>
+        </div>
+
+        <div class="sub-section">
+          <h4>🔧 拓竹 A1 Mini 操作流程</h4>
+          <p><strong>硬件准备：</strong></p>
+          <ul class="bullet-list">
+            <li>开箱检查配件：主机、热床、料架、工具包（剪钳、铲刀、内六角扳手、润滑脂、备用喷嘴）</li>
+            <li>拆除运输固定件（特别是 Z 轴丝杆固定块）</li>
+            <li>安装料架 → 连接热床线缆 → 插入 SD 卡</li>
+          </ul>
+          <p><strong>装料与调平：</strong></p>
+          <ul class="bullet-list">
+            <li>将 PLA 线材穿过断料检测器 → 插入挤出机进料口 → 点击「进料」自动送料至喷嘴出丝</li>
+            <li>A1 Mini 标配<strong>全自动调平</strong>，无需手动操作</li>
+            <li>机器会自动擦拭喷嘴（内置硅胶擦嘴模块）</li>
+          </ul>
+          <p><strong>局域网模式（LAN Mode）打印：</strong></p>
+          <p>当打印机与电脑处于同一局域网时，可通过 Bambu Studio 直接发送文件，无需依赖云端。这种方式更稳定、响应更快，适合工作室或实验室环境。</p>
+          <div class="media-box">
+            <p><strong>📺 拓竹 A1 Mini 局域网模式操作视频</strong><br>
+            <a href="https://b23.tv/s6WLFvl" target="_blank">https://b23.tv/s6WLFvl</a></p>
+          </div>
+          <p><strong>取件与维护：</strong></p>
+          <ul class="bullet-list">
+            <li>打印完成后待热床降至 50°C 以下，用铲刀从边缘缓慢铲起模型</li>
+            <li>柔性热床版可直接弯曲平台使模型脱落</li>
+            <li>每次打印后清理喷嘴残留、检查平台清洁度</li>
+            <li>每周清洁导轨并涂抹润滑脂、检查皮带张力</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <h4>📊 A1 Mini 关键参数速览</h4>
+          <div class="highlight">
+            <strong>成型尺寸：</strong>180 × 180 × 180 mm　|　<strong>最高速度：</strong>500 mm/s（典型 200–300 mm/s）<br>
+            <strong>定位精度：</strong>±0.1 mm　|　<strong>支持材料：</strong>PLA、PETG、TPU（最高 260°C）<br>
+            <strong>特色功能：</strong>全自动调平、主动降噪（&lt;50 dB）、断电续打、断料检测、WiFi/APP 控制
+          </div>
+        </div>
+
+        <div style="margin:24px 0">
+          <p style="font-weight:600;margin-bottom:16px;font-size:1.05rem">📷 实践照片</p>
+          <div style="display:grid;grid-template-columns:2fr 1fr;grid-template-rows:200px 200px;gap:12px">
+            <div style="grid-row:1/3;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-md)">
+            </div>
+            <div style="border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm)">
+              <img src="images/4.3D打印/IMG_5478.JPG" alt="3D打印实践" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div style="border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm)">
+              <img src="images/4.3D打印/IMG_5479.JPG" alt="3D打印实践" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -582,43 +751,643 @@ git pull          # 拉取远程更新
         </div>
       </div>
       <div class="card-body">
-        <p>电子焊接是将电子元器件通过熔化的焊料连接在电路板上的工艺。它是硬件制作中最基本也最重要的技能之一。</p>
-        <p><strong>焊接基本步骤：</strong></p>
-        <ol class="step-list">
-          <li>准备烙铁、焊锡丝、助焊剂和元件</li>
-          <li>加热焊盘和元件引脚</li>
-          <li>送入焊锡丝形成均匀焊点</li>
-          <li>检查焊点是否饱满、光亮、无虚焊</li>
-        </ol>
-        <p><strong>安全注意事项：</strong> 焊接时应在通风环境下操作，避免吸入焊锡烟雾；注意烙铁高温烫伤。</p>
-        <div class="media-box">🔌 焊接作品照片 / 焊接过程视频</div>
+
+        <p>电子焊接是将电子元器件通过熔化的焊料连接在电路板上的工艺。它是硬件制作中最基本也最重要的技能之一。从公元前 3000 年美索不达米亚的锡铅合金，到 1921 年首台商用电动烙铁诞生，再到 1960 年代表面贴装技术（SMT）的革命，焊接技术经历了数千年的演进。如今，无论是通孔元件的手工焊接，还是精密芯片的回流焊，掌握这门手艺都是每位创客的必修课。</p>
+
+        <div class="sub-section">
+          <h4>🧰 必备工具与材料</h4>
+          <div style="overflow-x:auto;margin:12px 0">
+            <table style="width:100%;border-collapse:collapse;font-size:.85rem;border:1px solid var(--c-border);border-radius:var(--r-sm);overflow:hidden">
+              <thead>
+                <tr style="background:var(--c-primary-light)">
+                  <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--c-border);font-weight:600">工具</th>
+                  <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--c-border);font-weight:600">规格要求</th>
+                  <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--c-border);font-weight:600">用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>温控烙铁</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">20–60W，250–400°C 可调</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">熔化焊锡；内热式适合精密元件</td>
+                </tr>
+                <tr style="background:var(--c-bg)">
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>烙铁头</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">尖头或刀头（1–2mm）</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">接触小焊盘，适应不同焊接场景</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>焊锡丝</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">直径 0.5–1mm，含松香芯</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">推荐无铅焊锡（环保，熔点约 217°C）</td>
+                </tr>
+                <tr style="background:var(--c-bg)">
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>助焊剂</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">液体或凝胶状松香</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">清洁表面，改善焊锡流动性</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>精密镊子</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">防静电无感镊子</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">夹持微小元件，防止移位</td>
+                </tr>
+                <tr style="background:var(--c-bg)">
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>高温海绵</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">耐湿耐热</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">清洁烙铁头氧化物和残留焊渣</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>拆焊工具</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">吸锡泵、吸锡带</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">纠正错误，拆焊通孔元件</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:.85rem;color:var(--c-muted)"><strong>辅助工具：</strong>剪线钳、放大镜/台灯、防静电手环、工作台垫。</p>
+        </div>
+
+        <div class="sub-section">
+          <h4>🔥 标准焊接五步法</h4>
+          <p>焊接前的准备至关重要：检查烙铁接地良好，设定合适温度（有铅 300–350°C / 无铅 350–400°C），新烙铁头需用砂纸打磨后<strong>镀锡</strong>（蘸松香→挂锡膜）。焊盘和元件引脚应清洁无氧化。</p>
+          <ol class="step-list">
+            <li><strong>准备</strong>：左手持焊锡丝，右手握烙铁，烙铁头同时接触焊盘和元件引脚，约 45° 角，加热 1–2 秒</li>
+            <li><strong>送锡</strong>：将焊锡丝从烙铁头<strong>对面</strong>接触焊点（非直接加在烙铁上），利用母材热量熔化焊锡</li>
+            <li><strong>熔化</strong>：观察焊锡迅速流动覆盖整个焊接区域，适量供锡后移开焊锡丝</li>
+            <li><strong>停留</strong>：保持烙铁不动约 2–3 秒，使助焊剂挥发、焊锡与母材形成金属间化合物层</li>
+            <li><strong>移开</strong>：先迅速移开焊锡丝，再沿引脚方向平稳提起烙铁头，保持焊点静止直至凝固</li>
+          </ol>
+          <div class="highlight">
+            <strong>关键要点：</strong> 焊接顺序遵循"先轻后重、先里后外、先低后高"；集成电路温度不超过 350°C，时间不超过 2–3 秒；合格焊点应<strong>光滑、呈凹面月牙形</strong>，完全覆盖焊盘。
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>📋 常见焊接问题与解决</h4>
+          <div style="overflow-x:auto;margin:12px 0">
+            <table style="width:100%;border-collapse:collapse;font-size:.85rem;border:1px solid var(--c-border);border-radius:var(--r-sm);overflow:hidden">
+              <thead>
+                <tr style="background:var(--c-primary-light)">
+                  <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--c-border);font-weight:600">问题现象</th>
+                  <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--c-border);font-weight:600">原因分析</th>
+                  <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--c-border);font-weight:600">解决方法</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>虚焊</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">时间过短、温度过低、焊件氧化</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">延长焊接时间，提高温度，清洁焊件表面</td>
+                </tr>
+                <tr style="background:var(--c-bg)">
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>冷焊</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">焊料未完全熔化，表面粗糙</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">重新加热至焊料充分熔化，调整温度</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>焊锡桥接</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">焊锡过多或烙铁移动不当</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">使用吸锡带清除多余焊锡，控制焊锡量</td>
+                </tr>
+                <tr style="background:var(--c-bg)">
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>焊点拉尖</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">时间过长、温度过高、焊料过多</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">控制焊接时间 2–3 秒，调整温度，适量加锡</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>元件损坏</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">温度过高、时间过长</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">用镊子夹持引线散热，控制焊接时间</td>
+                </tr>
+                <tr style="background:var(--c-bg)">
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)"><strong>烙铁头氧化</strong></td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">长时间高温闲置</td>
+                  <td style="padding:8px 12px;border-bottom:1px solid var(--c-border)">及时清洁并上锡，避免空烧</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>🛡️ 安全注意事项</h4>
+          <ul class="bullet-list">
+            <li><strong>通风</strong>：焊接产生的烟雾含有助焊剂挥发物和金属微粒，应在通风良好环境下操作或配备吸烟仪</li>
+            <li><strong>防烫伤</strong>：烙铁头温度高达 350–400°C，必须放置在专用支架上，避免触碰</li>
+            <li><strong>防静电</strong>：佩戴防静电手环，使用防静电工作台垫，防止静电敏感元件受损</li>
+            <li><strong>护眼</strong>：使用放大镜时配合护目镜，防止焊锡飞溅</li>
+            <li>工作结束后及时关闭电源，待烙铁完全冷却后再收纳</li>
+          </ul>
+        </div>
+
+        <div style="margin:24px 0">
+          <p style="font-weight:600;margin-bottom:16px;font-size:1.05rem">📷 焊接实践照片</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:12px">
+            <div style="border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm)">
+            </div>
+            <div style="border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm)">
+              <img src="images/5.焊接/2.JPG" alt="焊接实践" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div style="border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm)">
+              <img src="images/5.焊接/3.JPG" alt="焊接实践" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div style="border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm)">
+              <img src="images/5.焊接/4.JPG" alt="焊接实践" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>🎥 焊接实践视频</h4>
+          <div style="margin:12px auto;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-md);background:#000;max-width:560px">
+            <video controls style="width:100%;display:block;cursor:pointer" onclick="if(this.paused){this.play()}else{this.pause()}">
+              <source src="images/5.焊接/demo.MP4" type="video/mp4">
+              您的浏览器不支持视频播放。
+            </video>
+          </div>
+        </div>
+
+        <div class="media-box">
+          <p><strong>📺 视频教程</strong></p>
+          <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1WfwWeBEPa/" target="_blank">从排针下手的非常详细电子焊接入门教程</a></p>
+        </div>
       </div>
     </section>
 
-    <!-- ─── 6. 嵌入式计算 ─── -->
+        <!-- ─── 6. 嵌入式计算 ─── -->
     <section class="section-card" id="s6">
       <div class="card-header">
         <div class="card-index c6">6</div>
         <div class="card-title-group">
           <div class="card-title">💻 嵌入式计算</div>
-          <div class="card-meta"><span>更新于 2026-06-10</span><span>编程</span><span>硬件</span></div>
+          <div class="card-meta"><span>更新于 2026-06-12</span><span>编程</span><span>硬件</span><span>IoT</span></div>
         </div>
       </div>
       <div class="card-body">
-        <p>嵌入式计算是指将微控制器（如 <strong>Arduino</strong>、<strong>ESP32</strong>）嵌入到设备中，通过编程控制传感器、执行器等外设，实现特定的功能。</p>
-        <p><strong>典型工作流程：</strong></p>
-        <ul class="bullet-list">
-          <li>传感器数据采集（温度、湿度、距离等）</li>
-          <li>数据处理与逻辑判断</li>
-          <li>控制输出（LED、电机、蜂鸣器等）</li>
-          <li>通信（串口、WiFi、蓝牙）</li>
-        </ul>
-        <p>编程语言以 C/C++（Arduino IDE）或 MicroPython 为主，配合丰富的开源库可以快速实现原型验证。</p>
-        <div class="media-box">📟 电路连接图 / 运行演示视频</div>
+
+        <p>嵌入式计算是指将计算机作为组件集成到更大系统中，以执行特定功能的计算范式。与通用计算机不同，嵌入式系统的核心特征在于<strong>专用性、资源受限性和实时性</strong>——它需要在严格的功耗、成本、体积约束下完成特定任务。从智能手环到工业机器人，从智能家居到自动驾驶，嵌入式计算是现代物联网（IoT）和边缘计算的基石。</p>
+        <p>本课程使用 <strong>ESP32-S2</strong> 微控制器作为学习平台。ESP32 由乐鑫科技（Espressif）开发，采用 Xtensa 32 位 LX7 单核架构，主频高达 240MHz，集成 Wi-Fi 4（802.11 b/g/n）无线通信，并配备丰富的外设接口（ADC、DAC、SPI、I²C、PWM 等）。</p>
+
+        <div class="sub-section">
+          <h4>🔧 开发板：WEMOS ESP32-S2 Mini</h4>
+          <p>我们选用 <strong>WEMOS ESP32-S2 Mini</strong>（又称 LOLIN S2 Mini）作为课程开发板。它在继承经典 D1 Mini 紧凑尺寸（34.3mm × 25.4mm）的同时，实现了性能的显著提升：</p>
+          <ul class="bullet-list">
+            <li><strong>处理器</strong>：Xtensa® 32 位 LX7 单核，240MHz</li>
+            <li><strong>内存</strong>：320KB SRAM + 2MB PSRAM + 4MB Flash</li>
+            <li><strong>无线</strong>：2.4GHz Wi-Fi（802.11 b/g/n），<em>不支持蓝牙</em></li>
+            <li><strong>USB</strong>：原生 USB-C OTG，无需额外串口芯片</li>
+            <li><strong>GPIO</strong>：27 个可用 GPIO，含 18 路 ADC + 2 路 DAC</li>
+            <li><strong>供电</strong>：5V USB 输入，板载 LDO 稳压至 3.3V</li>
+          </ul>
+          <div class="highlight">
+            <strong>重要提示：</strong>ESP32-S2 使用原生 USB 直连，上传代码时若首次烧录失败，需按住 <strong>BOOT</strong> 按钮（GPIO0）再按 <strong>RESET</strong> 进入下载模式。板载蓝色 LED 接在 GPIO15（高电平点亮）。
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>🛠️ Arduino IDE 开发环境搭建</h4>
+          <p>本课程使用 <strong>Arduino IDE</strong> 配合 ESP32 核心库进行开发。Arduino 框架封装了底层硬件细节，使开发者能够使用熟悉的 <code>setup()</code> 和 <code>loop()</code> 结构快速编写程序。</p>
+          <p><strong>安装步骤：</strong></p>
+          <div class="code-block">
+# 1. 下载并安装 Arduino IDE（推荐 2.x 版本）
+#    官网：https://www.arduino.cc/en/software
+
+# 2. 添加 ESP32 板管理器 URL
+#    文件 → 首选项 → 附加开发板管理器网址：
+#    https://espressif.github.io/arduino-esp32/package_esp32_index.json
+
+# 3. 安装 ESP32 支持包
+#    工具 → 开发板 → 开发板管理器 → 搜索 "esp32"
+#    → 安装 "ESP32 by Espressif Systems"
+
+# 4. 选择开发板
+#    工具 → 开发板 → ESP32 Arduino → "WEMOS LOLIN S2 Mini"
+
+# 5. 配置上传参数
+#    USB CDC On Boot: Enabled
+#    CPU Frequency: 240MHz
+#    Upload Speed: 921600
+          </div>
+          <div class="media-box">
+            <p><strong>📺 视频教程</strong></p>
+            <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1zYUkB6EfZ/" target="_blank">中国镜像在线安装 — 快速搭建 Arduino IDE 的 ESP32 开发环境</a></p>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>👋 Hello World：串口通信</h4>
+          <p>验证开发环境和串口通信功能。程序每隔 500 毫秒通过 USB 串口发送一次 "helloworld!" 文本。</p>
+          <div class="code-block">
+#include &lt;Arduino.h&gt;
+
+const unsigned long SEND_INTERVAL = 500;
+const unsigned long BAUD_RATE = 115200;
+
+void setup() {
+  Serial.begin(BAUD_RATE);
+  // 等待串口连接（ESP32-S2 原生 USB 需要）
+  while (!Serial) { delay(10); }
+  Serial.println("ESP32-S2 串口测试已启动");
+}
+
+void loop() {
+  Serial.println("helloworld!");
+  delay(SEND_INTERVAL);
+}
+          </div>
+          <p>上传代码后，打开 Arduino IDE 的<strong>串口监视器</strong>（工具 → 串口监视器，波特率 115200），即可看到每秒两次的输出。</p>
+          <div class="media-box">
+            <p><strong>📺 视频教程</strong></p>
+            <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1GAw2eLEEu/" target="_blank">简明嵌入式编程 ESP32 S2 HelloWorld</a></p>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>💡 数字输出：点亮 LED</h4>
+          <p>通过控制 GPIO 引脚的高/低电平来驱动外部设备。板载 LED 接在 GPIO15，高电平点亮。</p>
+          <div class="code-block">
+/*
+  参考：espressif/arduino-esp32 GPIO/BlinkRGB
+  https://github.com/espressif/arduino-esp32
+*/
+
+#define LED_PIN 15  // WEMOS S2 Mini 板载蓝色 LED
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, LOW);  // 初始熄灭
+}
+
+void loop() {
+  digitalWrite(LED_PIN, HIGH);  // 高电平点亮
+  delay(1000);                  // 保持 1 秒
+  digitalWrite(LED_PIN, LOW);   // 低电平熄灭
+  delay(1000);                  // 保持 1 秒
+}
+          </div>
+          <p><code>pinMode(pin, OUTPUT)</code> 配置为输出模式，<code>digitalWrite(pin, HIGH/LOW)</code> 输出 3.3V / 0V，<code>delay(ms)</code> 阻塞延时。</p>
+          <div class="media-box">
+            <p><strong>📺 视频教程</strong></p>
+            <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1XnfiY3EP1/" target="_blank">简明嵌入式编程教程 — ESP32 S2 数字输出</a></p>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>🔘 数字输入：读取按钮状态</h4>
+          <p>通过 <code>digitalRead()</code> 读取引脚电平。ESP32 内置上拉/下拉电阻，只需将按钮一端接 GPIO，另一端接 GND 即可。以下代码利用 BOOT 按钮（GPIO0）切换 LED 状态，包含简易消抖逻辑。</p>
+          <div class="code-block">
+/*
+  参考：espressif/arduino-esp32 GPIO/FunctionalInterrupt
+  https://github.com/espressif/arduino-esp32/tree/master/libraries/ESP32/examples/GPIO
+*/
+
+#define BUTTON_PIN 0   // BOOT 按钮（内置上拉）
+#define LED_PIN    15  // 板载 LED
+
+bool lastButtonState = HIGH;
+bool ledState        = false;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);  // 启用内部上拉电阻
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, LOW);
+}
+
+void loop() {
+  bool reading = digitalRead(BUTTON_PIN);
+
+  // 检测下降沿（按钮按下：HIGH → LOW）
+  if (reading == LOW && lastButtonState == HIGH) {
+    delay(20);  // 简易消抖
+    if (digitalRead(BUTTON_PIN) == LOW) {
+      ledState = !ledState;
+      digitalWrite(LED_PIN, ledState ? HIGH : LOW);
+    }
+  }
+  lastButtonState = reading;
+  delay(10);
+}
+          </div>
+          <p><strong>关键概念：</strong><code>INPUT_PULLUP</code> 启用内部约 45kΩ 上拉电阻；<strong>消抖</strong>延迟 20ms 确认稳定状态；<strong>边缘检测</strong>仅在状态变化时触发一次动作。</p>
+          <div class="media-box">
+            <p><strong>📺 视频教程</strong></p>
+            <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1fMfLYfEmP/" target="_blank">简明嵌入式编程教程 ESP32 S2 数字输入</a></p>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>🌈 模拟输出：PWM 调光（LEDC）</h4>
+          <p>ESP32-S2 通过 <strong>LEDC（LED PWM 控制器）</strong> 产生 PWM 信号控制 LED 亮度、电机转速等。分辨率 8–16 位，频率可调。官方 API <code>ledcAttach()</code> 和 <code>ledcFade()</code> 支持硬件自动渐变。</p>
+          <div class="code-block">
+/*
+  LEDC Fade — Espressif 官方示例
+  https://github.com/espressif/arduino-esp32/blob/master/libraries/ESP32/examples/AnalogOut/LEDCFade/LEDCFade.ino
+*/
+
+#include &lt;Arduino.h&gt;
+
+#define LEDC_TIMER_12_BIT  12       // 12 位精度 (0–4095)
+#define LEDC_BASE_FREQ     5000     // PWM 频率 5kHz
+#define LED_PIN            15       // 板载 LED
+
+#define LEDC_START_DUTY    0
+#define LEDC_TARGET_DUTY   4095
+#define LEDC_FADE_TIME     3000     // 渐变时间 3 秒
+
+bool fade_ended = false;
+bool fade_in    = true;
+
+void ARDUINO_ISR_ATTR LED_FADE_ISR() { fade_ended = true; }
+
+void setup() {
+  Serial.begin(115200);
+  ledcAttach(LED_PIN, LEDC_BASE_FREQ, LEDC_TIMER_12_BIT);
+  ledcFade(LED_PIN, LEDC_START_DUTY, LEDC_TARGET_DUTY, LEDC_FADE_TIME);
+  Serial.println("LED Fade ON started.");
+  delay(LEDC_FADE_TIME);
+  ledcFadeWithInterrupt(LED_PIN, LEDC_TARGET_DUTY, LEDC_START_DUTY,
+                        LEDC_FADE_TIME, LED_FADE_ISR);
+}
+
+void loop() {
+  if (fade_ended) {
+    fade_ended = false;
+    if (fade_in) {
+      ledcFadeWithInterrupt(LED_PIN, LEDC_START_DUTY, LEDC_TARGET_DUTY,
+                            LEDC_FADE_TIME, LED_FADE_ISR);
+      fade_in = false;
+    } else {
+      ledcFadeWithInterrupt(LED_PIN, LEDC_TARGET_DUTY, LEDC_START_DUTY,
+                            LEDC_FADE_TIME, LED_FADE_ISR);
+      fade_in = true;
+    }
+  }
+}
+          </div>
+          <p>12 位分辨率 = 4096 级占空比；5kHz 频率人眼无法察觉闪烁；<code>ledcFadeWithInterrupt()</code> 硬件自动改变占空比，渐变完成通过中断通知，CPU 无需阻塞等待。</p>
+          <div class="media-box">
+            <p><strong>📺 视频教程</strong></p>
+            <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1FDfBY8EF4/" target="_blank">简明嵌入式编程教程 ESP32 S2 模拟输出</a></p>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>📊 模拟输入：读取传感器（ADC）</h4>
+          <p>ESP32-S2 配备 18 路 12 位 ADC，可将 0–2.5V 模拟电压转换为 0–4095 的数字值。官方库提供 <code>analogRead()</code> 和 <code>analogReadMilliVolts()</code> 两种方式。</p>
+          <div class="code-block">
+/*
+  AnalogRead — Espressif 官方示例
+  https://github.com/espressif/arduino-esp32/blob/master/libraries/ESP32/examples/AnalogRead/AnalogRead.ino
+*/
+
+#include &lt;Arduino.h&gt;
+
+#define POT_PIN 3  // 连接电位器到 GPIO3
+
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(12);  // 12 位分辨率 (0–4095)
+}
+
+void loop() {
+  int analogValue = analogRead(POT_PIN);           // 原始值
+  int millivolts  = analogReadMilliVolts(POT_PIN); // 毫伏值
+
+  Serial.printf("ADC: %d raw, %d mV
+", analogValue, millivolts);
+  delay(200);
+}
+          </div>
+          <p>ADC 参考电压约 2.5V，输入不得超过 3.3V；Wi-Fi 开启时可能引入轻微噪声，精度要求高的场景可多次采样取平均。</p>
+          <div class="media-box">
+            <p><strong>📺 视频教程</strong></p>
+            <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1fbf5YxEMz/" target="_blank">简明嵌入式编程教程 ESP32 S2 模拟输入</a></p>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>🌐 WiFi WebServer：远程控制 LED</h4>
+          <p>利用 ESP32-S2 集成的 Wi-Fi 创建 HTTP 服务器，通过浏览器远程控制设备——物联网应用的核心能力。</p>
+          <div class="code-block">
+/*
+  SimpleWiFiServer — Espressif 官方示例
+  https://github.com/espressif/arduino-esp32/blob/master/libraries/WiFi/examples/SimpleWiFiServer/SimpleWiFiServer.ino
+*/
+
+#include &lt;Arduino.h&gt;
+#include &lt;WiFi.h&gt;
+
+const char *ssid     = "你的WiFi名称";
+const char *password = "你的WiFi密码";
+
+#define LED_PIN 15
+
+NetworkServer server(80);
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, LOW);
+
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500); Serial.print(".");
+  }
+  Serial.println("
+WiFi connected!");
+  Serial.print("IP: "); Serial.println(WiFi.localIP());
+  server.begin();
+}
+
+void loop() {
+  NetworkClient client = server.accept();
+  if (client) {
+    String currentLine = "";
+    while (client.connected()) {
+      if (client.available()) {
+        char c = client.read();
+        if (c == '
+') {
+          if (currentLine.length() == 0) {
+            client.println("HTTP/1.1 200 OK");
+            client.println("Content-type:text/html
+");
+            client.print("<h1>ESP32-S2 Web Server</h1>");
+            client.print("<a href='/H'>Turn ON</a> ");
+            client.print("<a href='/L'>Turn OFF</a>");
+            break;
+          } else currentLine = "";
+        } else if (c != '
+') currentLine += c;
+        if (currentLine.startsWith("GET /H")) digitalWrite(LED_PIN, HIGH);
+        if (currentLine.startsWith("GET /L")) digitalWrite(LED_PIN, LOW);
+      }
+    }
+    client.stop();
+  }
+}
+          </div>
+          <p>ESP32 连接家中 Wi-Fi 后，在串口监视器获取 IP 地址（如 192.168.1.100），同一局域网内浏览器访问该地址即可控制 LED。这是物联网设备最基础的控制模型。</p>
+          <div class="media-box">
+            <p><strong>📺 视频教程</strong></p>
+            <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1uiKgeDECF/" target="_blank">简明嵌入式编程教程 ESP32S2 WIFI WebServer 点灯</a></p>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>🤖 舵机控制（Servo）</h4>
+          <p>舵机是一种位置伺服的执行器，通过 PWM 信号精确控制角度（0–180°），广泛用于机器人关节、机械臂等场景。推荐使用 <strong>ESP32Servo</strong> 库（Arduino 库管理器直接安装）。</p>
+          <div class="code-block">
+/*
+  ESP32Servo — Sweep 示例
+  库：Arduino Library Manager 搜索安装 "ESP32Servo"
+*/
+
+#include &lt;ESP32Servo.h&gt;
+
+static const int servoPin = 13;
+Servo servo1;
+
+void setup() {
+  Serial.begin(115200);
+  servo1.attach(servoPin);  // 舵机信号线绑定到 GPIO13
+}
+
+void loop() {
+  // 0° → 180°
+  for (int pos = 0; pos <= 180; pos++) {
+    servo1.write(pos);
+    delay(15);  // 等待舵机到达位置
+  }
+  // 180° → 0°
+  for (int pos = 180; pos >= 0; pos--) {
+    servo1.write(pos);
+    delay(15);
+  }
+}
+          </div>
+          <p><strong>接线：</strong>红线 VCC（5V）、棕/黑线 GND、黄/橙线信号（GPIO13）。小型舵机（如 SG90）可直接由 ESP32 供电，大扭矩舵机需外接电源并共地。</p>
+          <div class="media-box">
+            <p><strong>📺 视频教程</strong></p>
+            <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1djNCeUETQ/" target="_blank">简明嵌入式编程教程 ESP32S2 舵机控制的两个方法</a></p>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>🚀 融合项目：WiFi + 舵机 Web 控制</h4>
+          <p>将 WiFi WebServer 与舵机控制结合——通过浏览器上的滑块实时调整舵机角度。这是<strong>"北冥神功"</strong>融合编程思想的典型应用：将多个独立模块组合成完整物联网系统。</p>
+          <div class="code-block">
+/*
+  ESP32-S2 WiFi 舵机 Web 控制 — 融合示例
+  参考: Random Nerd Tutorials
+  https://randomnerdtutorials.com/esp32-servo-motor-web-server-arduino-ide/
+*/
+
+#include &lt;WiFi.h&gt;
+#include &lt;ESP32Servo.h&gt;
+
+const char* ssid     = "你的WiFi名称";
+const char* password = "你的WiFi密码";
+
+static const int servoPin = 13;
+Servo myservo;
+
+NetworkServer server(80);
+String header;
+String angleValue = "90";
+
+void setup() {
+  Serial.begin(115200);
+  myservo.attach(servoPin);
+
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }
+  Serial.println("
+WiFi connected. IP: " + WiFi.localIP().toString());
+  server.begin();
+}
+
+void loop() {
+  NetworkClient client = server.accept();
+  if (client) {
+    String currentLine = "";
+    while (client.connected()) {
+      if (client.available()) {
+        char c = client.read();
+        header += c;
+        if (c == '
+') {
+          if (currentLine.length() == 0) {
+            client.println("HTTP/1.1 200 OK");
+            client.println("Content-type:text/html");
+            client.println("Connection: close
+");
+
+            // 带滑块的 HTML 页面
+            client.print("<!DOCTYPE html><html><head>");
+            client.print("<meta name='viewport' content='width=device-width,initial-scale=1'>");
+            client.print("<style>body{text-align:center;font-family:Arial;margin:auto;}");
+            client.print(".slider{width:300px}</style></head><body>");
+            client.print("<h1>ESP32 Servo Control</h1>");
+            client.print("<p>Angle: <span id='pos'>" + angleValue + "</span>&deg;</p>");
+            client.print("<input type='range' min='0' max='180' class='slider' ");
+            client.print(" onchange="fetch('/?value='+this.value+'&')" value='" + angleValue + "'/>");
+            client.print("<script>document.querySelector('.slider').oninput=function(){");
+            client.print("document.getElementById('pos').innerHTML=this.value};");
+            client.print("</script></body></html>");
+
+            // 解析 URL 参数并控制舵机
+            if (header.indexOf("GET /?value=") >= 0) {
+              int pos1 = header.indexOf('=');
+              int pos2 = header.indexOf('&');
+              angleValue = header.substring(pos1 + 1, pos2);
+              myservo.write(angleValue.toInt());
+            }
+            break;
+          } else currentLine = "";
+        } else if (c != '
+') currentLine += c;
+      }
+    }
+    header = "";
+    client.stop();
+  }
+}
+          </div>
+          <p>浏览器访问 ESP32 的 IP 地址，拖动 0–180° 滑块，舵机会实时跟随转动。</p>
+          <div class="media-box">
+            <p><strong>📺 视频教程</strong></p>
+            <p style="margin-top:8px"><a href="https://www.bilibili.com/video/BV1gnASeWEDC/" target="_blank">简明嵌入式编程教程 北冥神功 融合程序 ESP32 WIFI 舵机</a></p>
+          </div>
+        </div>
+
+        <div style="margin:24px 0">
+          <p style="font-weight:600;margin-bottom:16px;font-size:1.05rem">📷 实践照片</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);max-height:320px">
+              <img src="images/6.嵌入式/IMG_4265.JPG" alt="ESP32-S2 开发板实践" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div style="border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);max-height:320px">
+              <img src="images/6.嵌入式/IMG_4703.JPG" alt="ESP32-S2 电路连接" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin:24px 0">
+          <p style="font-weight:600;margin-bottom:16px;font-size:1.05rem">🎥 实践视频</p>
+          <div style="margin:12px auto;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-md);background:#000;max-width:560px">
+            <video controls style="width:100%;display:block;cursor:pointer" onclick="if(this.paused){this.play()}else{this.pause()}">
+              <source src="images/6.嵌入式/demo.MP4" type="video/mp4">
+              您的浏览器不支持视频播放。
+            </video>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- ─── 7. 中期创客项目 ─── -->
+<!-- ─── 7. 中期创客项目 ─── -->
     <section class="section-card" id="s7">
       <div class="card-header">
         <div class="card-index c7">7</div>
