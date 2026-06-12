@@ -77,10 +77,15 @@ a:hover, a:link, a:visited, a:active, a:focus {
   background: radial-gradient(white, #d8eaff);
   z-index: 9999;
   display: flex; align-items: center; justify-content: center;
-  pointer-events: none;
-  transition: opacity .6s ease;
+  pointer-events: auto;
+  transition: opacity .6s ease, visibility 0s linear 0s;
 }
-#zyyo-loading.hide { opacity: 0; }
+#zyyo-loading.hide {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s ease, visibility 0s linear .6s;
+  pointer-events: none;
+}
 #zyyo-loading-center {
   width: 120px; height: 120px;
   border-radius: 50%;
@@ -991,11 +996,20 @@ footer {
 
 <script>
 /* ===== Loading ===== */
-window.addEventListener('load', function() {
-  setTimeout(function() {
-    document.getElementById('zyyo-loading').classList.add('hide');
-  }, 200);
-});
+(function() {
+  var loading = document.getElementById('zyyo-loading');
+  function hideLoading() { loading.classList.add('hide'); }
+  // 正常情况：页面 load 完成后 200ms 隐藏
+  window.addEventListener('load', function() {
+    setTimeout(hideLoading, 200);
+  });
+  // 兜底：最多等 1.5 秒强制隐藏（避免外链图片阻塞 load 事件）
+  setTimeout(hideLoading, 1500);
+  // 兜底2：DOMContentLoaded 时也尝试隐藏
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(hideLoading, 800);
+  });
+})();
 
 /* ===== Theme Switch ===== */
 (function() {
