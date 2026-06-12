@@ -939,6 +939,26 @@ footer p { margin: 2px 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ===== Desktop Pet (Max) ===== */
+#pet {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  z-index: 9990;
+  left: 50px;
+  bottom: 50px;
+  display: flex;
+  cursor: grab;
+}
+#pet.dragging { cursor: grabbing; }
+#pet img {
+  width: 90px;
+  height: 90px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
 </style>
 </head>
 <body>
@@ -1677,7 +1697,195 @@ var skillObserver = new IntersectionObserver(function(entries) {
   });
 }, { threshold: .3 });
 skillBars.forEach(function(b) { skillObserver.observe(b); });
+
+/* ===== Desktop Pet (Max) ===== */
+(function() {
+  // Pet state
+  var pet = {
+    x: 50,
+    y: 50,
+    vx: 1,
+    vy: 0
+  };
+
+  // Action weights
+  var actions = {
+    walkleft: 1,
+    walkright: 1,
+    fish: 1,
+    sleep: 1,
+    kiss: 1,
+    stand: 1
+  };
+
+  var LeftwalkFrames = [];
+  var RightwalkFrames = [];
+  var DragFrames = [];
+  var fishFrames = [];
+  var kissFrames = [];
+  var sleepFrames = [];
+  var standFrames = [];
+  var fallingFrames = [];
+
+  var ttt = null;
+  var dragTime = null;
+  var petTimer = null;
+  var action = 'stand';
+
+  // Build weighted action list
+  var actionList = Object.keys(actions).map(function(key) {
+    return { name: key, weight: actions[key] };
+  });
+
+  function randomAction() {
+    var totalWeight = actionList.reduce(function(prev, curr) { return prev + curr.weight; }, 0);
+    var randomNum = Math.random() * totalWeight;
+    for (var i = 0; i < actionList.length; i++) {
+      if (randomNum <= actionList[i].weight) return actionList[i].name;
+      randomNum -= actionList[i].weight;
+    }
+    return 'stand';
+  }
+
+  // Load sprite frames
+  var fallImg = new Image();
+  fallImg.src = 'images/pet/falling1.png';
+  fallingFrames.push(fallImg);
+
+  for (var i = 1; i < 13; i++) {
+    var imgR = new Image(); imgR.src = 'images/pet/walkright' + i + '.png'; RightwalkFrames.push(imgR);
+    var imgL = new Image(); imgL.src = 'images/pet/walkleft' + i + '.png'; LeftwalkFrames.push(imgL);
+    var imgD = new Image(); imgD.src = 'images/pet/drag' + i + '.png'; DragFrames.push(imgD);
+    var imgF = new Image(); imgF.src = 'images/pet/fish' + i + '.png'; fishFrames.push(imgF);
+    var imgK = new Image(); imgK.src = 'images/pet/kiss' + i + '.png'; kissFrames.push(imgK);
+    var imgS = new Image(); imgS.src = 'images/pet/sleep' + i + '.png'; sleepFrames.push(imgS);
+    var imgT = new Image(); imgT.src = 'images/pet/stand' + i + '.png'; standFrames.push(imgT);
+  }
+
+  function drawPet(frames) {
+    if (!frames || frames.length === 0) return;
+    var frameIndex = Math.floor(Date.now() / 100) % frames.length;
+    var img = frames[frameIndex];
+    if (img && img.src) {
+      petImg.src = img.src;
+    }
+  }
+
+  function updatePet() {
+    pet.x += pet.vx;
+    if (pet.x < 0) action = 'walkright';
+    if (pet.x + petDiv.clientWidth > window.innerWidth) action = 'walkleft';
+    petDiv.style.left = pet.x + 'px';
+    petDiv.style.bottom = pet.y + 'px';
+  }
+
+  // Position the pet
+  var petDiv = document.getElementById('pet');
+  petDiv.style.left = pet.x + 'px';
+  petDiv.style.bottom = pet.y + 'px';
+  var petImg = document.getElementById('pet-img');
+  petImg.style.pointerEvents = 'none';
+
+  // Drag handling
+  var isDragging = false;
+  var diffX = 0, diffY = 0;
+
+  petDiv.addEventListener('mousedown', function(event) {
+    action = '';
+    if (petTimer) clearInterval(petTimer);
+    if (event.target === petDiv) {
+      isDragging = true;
+      petDiv.classList.add('dragging');
+      diffX = event.clientX - petDiv.offsetLeft;
+      diffY = event.clientY - petDiv.offsetTop;
+      dragTime = setInterval(function() { drawPet(DragFrames); }, 100);
+    }
+  });
+
+  // Touch support
+  petDiv.addEventListener('touchstart', function(event) {
+    action = '';
+    if (petTimer) clearInterval(petTimer);
+    var t = event.touches[0];
+    isDragging = true;
+    petDiv.classList.add('dragging');
+    diffX = t.clientX - petDiv.offsetLeft;
+    diffY = t.clientY - petDiv.offsetTop;
+    dragTime = setInterval(function() { drawPet(DragFrames); }, 100);
+    event.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('mousemove', function(event) {
+    if (isDragging) {
+      pet.x = event.clientX - diffX;
+      pet.y = event.clientY - diffY;
+      petDiv.style.left = pet.x + 'px';
+      petDiv.style.top = pet.y + 'px';
+    }
+  });
+
+  document.addEventListener('touchmove', function(event) {
+    if (isDragging) {
+      var t = event.touches[0];
+      pet.x = t.clientX - diffX;
+      pet.y = t.clientY - diffY;
+      petDiv.style.left = pet.x + 'px';
+      petDiv.style.top = pet.y + 'px';
+      event.preventDefault();
+    }
+  }, { passive: false });
+
+  function onDrop() {
+    if (!isDragging) return;
+    isDragging = false;
+    petDiv.classList.remove('dragging');
+    if (ttt) clearInterval(ttt);
+    if (dragTime) clearInterval(dragTime);
+    action = 'stand';
+    petTimer = setInterval(function() { action = randomAction(); }, 3000);
+    if (pet.y < 0 || pet.y + petDiv.clientHeight > window.innerHeight || pet.x + petDiv.clientWidth > window.innerWidth || pet.x < 0) {
+      pet.x = 500; pet.y = 500;
+      petDiv.style.left = '500px';
+      petDiv.style.top = '500px';
+    }
+    drawPet(fallingFrames);
+  }
+
+  document.addEventListener('mouseup', onDrop);
+  document.addEventListener('touchend', onDrop);
+
+  // Start action timer
+  petTimer = setInterval(function() { action = randomAction(); }, 3000);
+
+  // Main loop
+  function loop() {
+    if (action === 'walkleft') {
+      pet.vx = -0.5;
+      updatePet();
+      drawPet(LeftwalkFrames);
+    } else if (action === 'walkright') {
+      pet.vx = 0.5;
+      updatePet();
+      drawPet(RightwalkFrames);
+    } else if (action === 'fish') {
+      drawPet(fishFrames);
+    } else if (action === 'kiss') {
+      drawPet(kissFrames);
+    } else if (action === 'sleep') {
+      drawPet(sleepFrames);
+    } else if (action === 'stand') {
+      drawPet(standFrames);
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
 </script>
+
+<!-- ===== Desktop Pet HTML ===== -->
+<div id="pet">
+  <img id="pet-img" src="images/pet/stand1.png" alt="cat max">
+</div>
 
 </body>
 </html>
