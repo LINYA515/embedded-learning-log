@@ -939,6 +939,101 @@ footer p { margin: 2px 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ===== Desktop Pet ===== */
+#desktop-pet {
+  position: fixed;
+  z-index: 9997;
+  width: 80px; height: 80px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: left .8s cubic-bezier(.25,.46,.45,.94), top .8s cubic-bezier(.25,.46,.45,.94);
+  pointer-events: auto;
+}
+#desktop-pet.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+#desktop-pet:hover .pet-body {
+  transform: scale(1.15);
+}
+.pet-body {
+  width: 100%; height: 100%;
+  position: relative;
+  transition: transform .2s ease;
+  animation: pet-idle 3s ease-in-out infinite;
+}
+.pet-emoji {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  font-size: 3rem;
+  position: relative;
+  z-index: 1;
+}
+.pet-shadow {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 50px; height: 10px;
+  background: rgba(0,0,0,.15);
+  border-radius: 50%;
+  filter: blur(3px);
+  animation: shadow-pulse 3s ease-in-out infinite;
+}
+.pet-bubble {
+  position: absolute;
+  top: -36px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: .72rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+.pet-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -5px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid rgba(255,255,255,.85);
+}
+.pet-bubble.show { opacity: 1; }
+.pet-heart {
+  position: absolute;
+  top: -30px;
+  font-size: 1.2rem;
+  animation: float-up 1s ease forwards;
+  pointer-events: none;
+}
+@keyframes pet-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes shadow-pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: .15; }
+  50% { transform: translateX(-50%) scale(.75); opacity: .08; }
+}
+@keyframes float-up {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-50px) scale(1.4); }
+}
+.pet-status { display: none; }
+
+@media (max-width: 600px) {
+  #desktop-pet { width: 60px; height: 60px; }
+  .pet-emoji { font-size: 2.2rem; }
+}
 </style>
 </head>
 <body>
@@ -1676,8 +1771,167 @@ var skillObserver = new IntersectionObserver(function(entries) {
     }
   });
 }, { threshold: .3 });
-skillBars.forEach(function(b) { skillObserver.observe(b); });
-</script>
+/* ===== Desktop Pet ===== */
+(function() {
+  var pet = document.getElementById('desktop-pet');
+  var bubble = document.getElementById('pet-bubble');
+  var emoji = pet.querySelector('.pet-emoji');
+  var isDragging = false;
+  var startX, startY, petLeft, petBottom;
+  var walkTimer = null;
+  var bubbleTimer = null;
+  var emojis = ['🐱','😺','😸','😻','😽','😼','🙀','😿','😾'];
+
+  // Show bubble
+  function showBubble(msg, duration) {
+    if (bubbleTimer) clearTimeout(bubbleTimer);
+    bubble.textContent = msg;
+    bubble.classList.add('show');
+    bubbleTimer = setTimeout(function() { bubble.classList.remove('show'); }, duration || 2000);
+  }
+
+  // Spawn heart
+  function spawnHeart() {
+    var heart = document.createElement('div');
+    heart.className = 'pet-heart';
+    heart.textContent = ['💕','💖','💗','💝','✨','🌟'][Math.floor(Math.random() * 6)];
+    heart.style.left = (30 + Math.random() * 20) + 'px';
+    pet.appendChild(heart);
+    setTimeout(function() { heart.remove(); }, 1000);
+  }
+
+  // Change emoji
+  function setEmoji(e) {
+    emoji.textContent = e;
+    pet.setAttribute('data-state', e === '🐱' ? 'idle' : 'active');
+  }
+
+  // Random walk
+  function randomWalk() {
+    if (isDragging) return;
+    var maxX = window.innerWidth - 80;
+    var maxY = window.innerHeight - 80;
+    var newX = Math.max(0, Math.min(maxX, Math.random() * maxX));
+    var newY = Math.max(0, Math.min(maxY, Math.random() * maxY));
+    pet.style.left = newX + 'px';
+    pet.style.bottom = newY + 'px';
+    setEmoji('🐱');
+    if (Math.random() > .5) {
+      var msgs = ['喵~', 'Hello!', '你好呀~', '🐾', 'Zzz...', '玩什么呢？', '💤'];
+      showBubble(msgs[Math.floor(Math.random() * msgs.length)], 1500);
+    }
+    walkTimer = setTimeout(randomWalk, 6000 + Math.random() * 10000);
+  }
+
+  // Start idle movement
+  function startIdle() {
+    walkTimer = setTimeout(randomWalk, 4000 + Math.random() * 6000);
+  }
+
+  // Mouse down (start drag)
+  pet.addEventListener('mousedown', function(e) {
+    if (e.target === pet || pet.contains(e.target)) {
+      isDragging = true;
+      pet.classList.add('dragging');
+      startX = e.clientX;
+      startY = e.clientY;
+      petLeft = pet.offsetLeft;
+      petBottom = window.innerHeight - pet.offsetTop - 80;
+      setEmoji('😼');
+      if (walkTimer) clearTimeout(walkTimer);
+      e.preventDefault();
+    }
+  });
+
+  // Touch start (mobile drag)
+  pet.addEventListener('touchstart', function(e) {
+    isDragging = true;
+    pet.classList.add('dragging');
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    petLeft = pet.offsetLeft;
+    petBottom = window.innerHeight - pet.offsetTop - 80;
+    setEmoji('😼');
+    if (walkTimer) clearTimeout(walkTimer);
+  }, { passive: false });
+
+  // Mouse/touch move
+  function onMove(clientX, clientY) {
+    if (!isDragging) return;
+    var newLeft = petLeft + (clientX - startX);
+    var newBottom = petBottom - (clientY - startY);
+    newLeft = Math.max(0, Math.min(window.innerWidth - 80, newLeft));
+    newBottom = Math.max(0, Math.min(window.innerHeight - 80, newBottom));
+    pet.style.left = newLeft + 'px';
+    pet.style.bottom = newBottom + 'px';
+  }
+
+  document.addEventListener('mousemove', function(e) {
+    onMove(e.clientX, e.clientY);
+  });
+  document.addEventListener('touchmove', function(e) {
+    if (isDragging) { onMove(e.touches[0].clientX, e.touches[0].clientY); e.preventDefault(); }
+  }, { passive: false });
+
+  // Drop
+  function onDrop() {
+    if (!isDragging) return;
+    isDragging = false;
+    pet.classList.remove('dragging');
+    setEmoji('😺');
+    spawnHeart();
+    showBubble('呼~自由了！', 1200);
+    startIdle();
+  }
+
+  document.addEventListener('mouseup', onDrop);
+  document.addEventListener('touchend', onDrop);
+
+  // Click for interaction
+  pet.addEventListener('click', function(e) {
+    if (!isDragging) {
+      setEmoji('😻');
+      spawnHeart();
+      var msgs = ['别点我！','喵呜~','❤️','好痒~','嘻嘻','🐾 你好'];
+      showBubble(msgs[Math.floor(Math.random() * msgs.length)], 1800);
+      setTimeout(function() { setEmoji('🐱'); }, 600);
+    }
+  });
+
+  // Double click
+  pet.addEventListener('dblclick', function() {
+    spawnHeart();
+    spawnHeart();
+    setEmoji('😽');
+    showBubble('喵喵喵！！！', 2000);
+    setTimeout(function() { setEmoji('🐱'); }, 800);
+  });
+
+  // Random emoji change
+  setInterval(function() {
+    if (!isDragging) {
+      var r = Math.random();
+      if (r < .02) setEmoji('😸');
+      else if (r < .04) setEmoji('😺');
+      else setEmoji('🐱');
+    }
+  }, 3000);
+
+  // Start
+  startIdle();
+  setTimeout(function() {
+    showBubble('Hello~ 🐱', 2500);
+  }, 1500);
+})();
+
+<!-- ===== Desktop Pet ===== -->
+<div id="desktop-pet" style="left: 80px; bottom: 80px;">
+  <div class="pet-bubble" id="pet-bubble">Hello~ 🐱</div>
+  <div class="pet-body">
+    <div class="pet-shadow"></div>
+    <div class="pet-emoji">🐱</div>
+  </div>
+</div>
 
 </body>
 </html>
