@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创客成长日志 — 从零开始的创客之旅</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --c-primary:#2563eb;
+      --c-primary-light:#dbeafe;
+      --c-primary-dark:#1d4ed8;
+      --c-accent:#f59e0b;
+      --c-accent-light:#fef3c7;
+      --c-success:#16a34a;
+      --c-success-light:#dcfce7;
+      --c-bg:#f8fafc;
+      --c-surface:#fff;
+      --c-text:#0f172a;
+      --c-text-secondary:#64748b;
+      --c-border:#e2e8f0;
+      --c-muted:#94a3b8;
+      --c-hero-start:#0f172a;
+      --c-hero-end:#1e293b;
+      --c-hero-text:#f1f5f9;
+      --c-hero-accent:#38bdf8;
+
+      --font:system-ui,-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;
+      --font-mono:'JetBrains Mono','Fira Code',monospace;
+
+      --r-sm:6px;
+      --r-md:10px;
+      --r-lg:16px;
+
+      --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-10:40px;--s-12:48px;--s-16:64px;--s-20:80px;
+
+      --shadow-sm:0 1px 2px rgba(0,0,0,.05);
+      --shadow-md:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05);
+      --shadow-lg:0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -4px rgba(0,0,0,.04);
+      --shadow-xl:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.04);
+    }
+
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{
+      font-family:var(--font);color:var(--c-text);background:var(--c-bg);
+      line-height:1.7;-webkit-font-smoothing:antialiased
+    }
+
+    a{color:var(--c-primary);text-decoration:none;transition:color .2s}
+    a:hover{color:var(--c-primary-dark)}
+    a:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px;border-radius:2px}
+    img{max-width:100%;display:block}
+    code{
+      font-family:var(--font-mono);font-size:.85em;
+      background:var(--c-primary-light);color:var(--c-primary-dark);
+      padding:.1em .45em;border-radius:4px
+    }
+    strong{font-weight:600}
+
+    /* ── Navigation ── */
+    .nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--c-border);
+      transition:box-shadow .3s
+    }
+    .nav.scrolled{box-shadow:var(--shadow-md)}
+    .nav-inner{
+      max-width:1100px;margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 var(--s-6);height:64px
+    }
+    .nav-logo{
+      font-size:1.1rem;font-weight:700;color:var(--c-text);
+      display:flex;align-items:center;gap:var(--s-2)
+    }
+    .nav-logo span{background:var(--c-primary);color:#fff;font-size:.7rem;padding:.15rem .5rem;border-radius:999px}
+    .nav-links{display:flex;gap:var(--s-1);list-style:none}
+    .nav-links a{
+      font-size:.875rem;font-weight:500;color:var(--c-text-secondary);
+      padding:var(--s-2) var(--s-3);border-radius:var(--r-sm);
+      transition:all .2s;white-space:nowrap
+    }
+    .nav-links a:hover,.nav-links a.active{color:var(--c-primary);background:var(--c-primary-light)}
+    .nav-toggle{
+      display:none;background:none;border:none;cursor:pointer;
+      width:40px;height:40px;border-radius:var(--r-sm);color:var(--c-text);
+      font-size:1.5rem;align-items:center;justify-content:center;
+      transition:background .2s
+    }
+    .nav-toggle:hover{background:var(--c-primary-light)}
+    .nav-toggle:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+
+    @media(max-width:768px){
+      .nav-toggle{display:flex}
+      .nav-links{
+        display:none;position:absolute;top:64px;left:0;right:0;
+        flex-direction:column;background:var(--c-surface);
+        border-bottom:1px solid var(--c-border);padding:var(--s-3);
+        box-shadow:var(--shadow-lg)
+      }
+      .nav-links.open{display:flex}
+      .nav-links a{padding:var(--s-3) var(--s-4)}
+    }
+
+    /* ── Hero ── */
+    .hero{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      position:relative;overflow:hidden;
+      background:linear-gradient(135deg,var(--c-hero-start),var(--c-hero-end));
+      padding:var(--s-6)
+    }
+    .hero-bg{
+      position:absolute;inset:0;overflow:hidden;pointer-events:none
+    }
+    .hero-bg .orb{
+      position:absolute;border-radius:50%;filter:blur(80px);opacity:.3
+    }
+    .hero-bg .orb:nth-child(1){
+      width:500px;height:500px;background:var(--c-hero-accent);
+      top:-10%;left:-10%;animation:float1 20s ease-in-out infinite
+    }
+    .hero-bg .orb:nth-child(2){
+      width:400px;height:400px;background:var(--c-accent);
+      bottom:-15%;right:-8%;animation:float2 25s ease-in-out infinite
+    }
+    .hero-bg .orb:nth-child(3){
+      width:300px;height:300px;background:var(--c-primary);
+      top:40%;left:50%;animation:float3 18s ease-in-out infinite
+    }
+    @keyframes float1{
+      0%,100%{transform:translate(0,0) scale(1)}
+      33%{transform:translate(60px,-40px) scale(1.1)}
+      66%{transform:translate(-30px,30px) scale(.95)}
+    }
+    @keyframes float2{
+      0%,100%{transform:translate(0,0) scale(1)}
+      50%{transform:translate(-50px,-60px) scale(1.15)}
+    }
+    @keyframes float3{
+      0%,100%{transform:translate(0,0) scale(1)}
+      33%{transform:translate(40px,50px) scale(1.05)}
+      66%{transform:translate(-40px,-20px) scale(.9)}
+    }
+    .hero-content{
+      position:relative;z-index:1;text-align:center;max-width:800px
+    }
+    .hero-badge{
+      display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.1em;
+      color:var(--c-hero-accent);border:1px solid rgba(56,189,248,.3);
+      padding:.35rem 1.25rem;border-radius:999px;text-transform:uppercase;
+      margin-bottom:var(--s-6);background:rgba(56,189,248,.08)
+    }
+    .hero h1{
+      font-size:clamp(2.2rem,6vw,4rem);font-weight:800;line-height:1.15;
+      background:linear-gradient(135deg,#fff 30%,var(--c-hero-accent) 70%,var(--c-accent));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      margin-bottom:var(--s-5)
+    }
+    .hero p{
+      font-size:clamp(1rem,2vw,1.2rem);color:rgba(255,255,255,.7);
+      max-width:580px;margin:0 auto var(--s-8);line-height:1.7
+    }
+    .hero-actions{display:flex;gap:var(--s-4);justify-content:center;flex-wrap:wrap}
+    .btn{
+      font-family:var(--font);font-size:.925rem;font-weight:600;
+      padding:.75rem 2rem;border-radius:999px;border:none;cursor:pointer;
+      transition:all .25s ease;display:inline-flex;align-items:center;gap:var(--s-2);min-height:48px
+    }
+    .btn:focus-visible{outline:2px solid var(--c-hero-accent);outline-offset:3px}
+    .btn-primary{
+      background:var(--c-primary);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.35)
+    }
+    .btn-primary:hover{background:var(--c-primary-dark);transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,99,235,.4)}
+    .btn-primary:active{transform:translateY(0)}
+    .btn-ghost{
+      background:rgba(255,255,255,.08);color:var(--c-hero-text);border:1px solid rgba(255,255,255,.15)
+    }
+    .btn-ghost:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+    .btn-ghost:active{transform:translateY(0)}
+
+    .scroll-indicator{
+      position:absolute;bottom:var(--s-8);left:50%;transform:translateX(-50%);
+      display:flex;flex-direction:column;align-items:center;gap:var(--s-2);
+      color:rgba(255,255,255,.4);font-size:.75rem;letter-spacing:.05em;
+      animation:bounce 2s ease-in-out infinite
+    }
+    .scroll-indicator .arrow{width:20px;height:20px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+    @keyframes bounce{
+      0%,100%{transform:translateX(-50%) translateY(0)}
+      50%{transform:translateX(-50%) translateY(8px)}
+    }
+
+    /* ── Main Container ── */
+    .main{max-width:1100px;margin:0 auto;padding:var(--s-16) var(--s-6)}
+
+    /* ── Section Header ── */
+    .section-header{
+      text-align:center;margin-bottom:var(--s-10)
+    }
+    .section-header h2{
+      font-size:clamp(1.5rem,3vw,2rem);font-weight:700;
+      display:flex;align-items:center;justify-content:center;gap:var(--s-2)
+    }
+    .section-header p{
+      color:var(--c-text-secondary);margin-top:var(--s-3);font-size:.95rem;
+      max-width:500px;margin-left:auto;margin-right:auto
+    }
+
+    /* ── Section Card ── */
+    .section-card{
+      background:var(--c-surface);border:1px solid var(--c-border);
+      border-radius:var(--r-lg);padding:var(--s-8);
+      margin-bottom:var(--s-6);
+      box-shadow:var(--shadow-sm);
+      transition:box-shadow .3s ease,transform .3s ease;
+      opacity:0;transform:translateY(24px)
+    }
+    .section-card.visible{opacity:1;transform:translateY(0)}
+    .section-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+    .section-card.visible:hover{transform:translateY(-2px)}
+
+    .card-header{
+      display:flex;align-items:flex-start;gap:var(--s-4);margin-bottom:var(--s-4)
+    }
+    .card-index{
+      flex-shrink:0;width:40px;height:40px;border-radius:var(--r-sm);
+      display:flex;align-items:center;justify-content:center;
+      font-size:.85rem;font-weight:700;color:#fff;
+      transition:transform .3s ease
+    }
+    .section-card:hover .card-index{transform:scale(1.1)}
+    .card-index.c1{background:#2563eb}
+    .card-index.c2{background:#7c3aed}
+    .card-index.c3{background:#059669}
+    .card-index.c4{background:#d97706}
+    .card-index.c5{background:#dc2626}
+    .card-index.c6{background:#0891b2}
+    .card-index.c7{background:#9333ea}
+    .card-index.c8{background:#ca8a04}
+    .card-index.c9{background:#0d9488}
+    .card-index.c10{background:#e11d48}
+
+    .card-title-group{flex:1;min-width:0}
+    .card-title{
+      font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:var(--s-2)
+    }
+    .card-meta{
+      display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-1)
+    }
+    .card-meta span{
+      font-size:.75rem;padding:.1rem .6rem;border-radius:999px;
+      background:var(--c-primary-light);color:var(--c-primary-dark)
+    }
+
+    .card-body{font-size:.95rem;color:var(--c-text-secondary);line-height:1.8}
+    .card-body p{margin-bottom:var(--s-4)}
+    .card-body p:last-child{margin-bottom:0}
+
+    .card-body .highlight{
+      background:var(--c-accent-light);border-left:3px solid var(--c-accent);
+      padding:var(--s-4) var(--s-5);border-radius:0 var(--r-sm) var(--r-sm) 0;
+      margin:var(--s-4) 0
+    }
+
+    .media-box{
+      background:var(--c-bg);border:1px dashed var(--c-border);
+      border-radius:var(--r-sm);padding:var(--s-8) var(--s-6);
+      text-align:center;color:var(--c-muted);font-size:.85rem;
+      margin:var(--s-4) 0;transition:border-color .2s,background .2s
+    }
+    .media-box:hover{border-color:var(--c-muted);background:var(--c-surface)}
+    .media-box a{color:var(--c-primary);word-break:break-all}
+    .media-box a:hover{color:var(--c-primary-dark);text-decoration:underline}
+
+    .code-block{
+      background:#1e293b;color:#e2e8f0;
+      border-radius:var(--r-sm);padding:var(--s-4) var(--s-5);
+      font-family:var(--font-mono);font-size:.8rem;line-height:1.9;
+      margin:var(--s-4) 0;overflow-x:auto
+    }
+
+    .sub-section{margin-top:var(--s-5)}
+    .sub-section h4{
+      font-size:.95rem;font-weight:600;color:var(--c-primary-dark);
+      margin-bottom:var(--s-2);display:flex;align-items:center;gap:var(--s-2)
+    }
+    .sub-section h4::before{
+      content:'';flex:1;height:1px;background:var(--c-border)
+    }
+    .sub-section p{margin-bottom:var(--s-3)}
+    .sub-section p:last-child{margin-bottom:0}
+
+    .step-list{list-style:none;counter-reset:step;margin:var(--s-4) 0}
+    .step-list li{
+      counter-increment:step;padding:var(--s-2) 0 var(--s-2) 2rem;
+      position:relative;font-size:.9rem
+    }
+    .step-list li::before{
+      content:counter(step);position:absolute;left:0;top:var(--s-2);
+      width:22px;height:22px;border-radius:50%;
+      background:var(--c-primary-light);color:var(--c-primary-dark);
+      font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center
+    }
+
+    .bullet-list{margin:var(--s-4) 0;list-style:none}
+    .bullet-list li{
+      padding:var(--s-1) 0 var(--s-1) 1.5rem;position:relative;font-size:.9rem
+    }
+    .bullet-list li::before{
+      content:'';position:absolute;left:0;top:.7rem;
+      width:6px;height:6px;border-radius:50%;background:var(--c-primary)
+    }
+
+    /* ── Footer ── */
+    .footer{
+      background:var(--c-hero-start);color:var(--c-hero-text);
+      padding:var(--s-16) var(--s-6) var(--s-8)
+    }
+    .footer-inner{max-width:1100px;margin:0 auto}
+    .footer-grid{
+      display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s-10);
+      margin-bottom:var(--s-10)
+    }
+    .footer-brand h3{font-size:1.1rem;margin-bottom:var(--s-3)}
+    .footer-brand p{font-size:.85rem;color:rgba(255,255,255,.5);max-width:320px;line-height:1.7}
+    .footer-col h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-bottom:var(--s-4)}
+    .footer-col ul{list-style:none}
+    .footer-col li{margin-bottom:var(--s-2)}
+    .footer-col a{font-size:.85rem;color:rgba(255,255,255,.6);transition:color .2s}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:var(--s-6);display:flex;justify-content:space-between;
+      align-items:center;flex-wrap:wrap;gap:var(--s-4);
+      font-size:.8rem;color:rgba(255,255,255,.35)
+    }
+
+    @media(max-width:768px){
+      .footer-grid{grid-template-columns:1fr;gap:var(--s-6)}
+      .section-card{padding:var(--s-5)}
+      .card-header{flex-direction:column;align-items:flex-start}
+    }
+
+    @media(max-width:576px){
+      .main{padding:var(--s-10) var(--s-4)}
+      .hero{padding:var(--s-4)}
+      .hero h1{font-size:clamp(1.6rem,8vw,2.2rem)}
+      .section-card{padding:var(--s-4)}
+      .code-block{font-size:.75rem}
+      .hero-actions{flex-direction:column;align-items:center}
+      .btn{width:100%;justify-content:center}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ Navigation ═══ -->
+  <nav class="nav" id="nav" role="navigation" aria-label="主导航">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        ⚡ 创客日志
+        <span>2026</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="切换导航菜单" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#s1">简介</a></li>
+        <li><a href="#s2">创客</a></li>
+        <li><a href="#s3">Git</a></li>
+        <li><a href="#s4">3D</a></li>
+        <li><a href="#s5">焊接</a></li>
+        <li><a href="#s6">嵌入式计算</a></li>
+        <li><a href="#s7">中期项目</a></li>
+        <li><a href="#s8">PCB</a></li>
+        <li><a href="#s9">设计思维</a></li>
+        <li><a href="#s10">期末项目</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══ Hero ═══ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="orb"></div>
+      <div class="orb"></div>
+      <div class="orb"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">📖 2025-2026 学年</div>
+      <h1>创客成长日志</h1>
+      <p>从第一个 Hello World 到亲手打造的实物作品 — 完整记录每一次学习、实践与突破</p>
+      <div class="hero-actions">
+        <a href="#s1" class="btn btn-primary">开始阅读 →</a>
+        <a href="#s10" class="btn btn-ghost">查看项目</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>向下滚动</span>
+      <div class="arrow"></div>
+    </div>
+  </section>
+
+  <!-- ═══ Main Content ═══ -->
+  <main class="main">
+
+    <!-- ─── 1. 个人简介 ─── -->
+    <section class="section-card" id="s1">
+      <div class="card-header">
+        <div class="card-index c1">1</div>
+        <div class="card-title-group">
+          <div class="card-title">👤 个人简介</div>
+          <div class="card-meta"><span>更新于 2026-06-10</span><span>自我介绍</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>你好！我是 <strong>xxx</strong>，一名对创客文化充满热情的学习者，目前正在修读《从代码到实物》课程。本课程依托于创客空间，自 2013 年冬季创立至今已有 12 年历史，最初通过工作坊形式开展活动，后发展为微课程，最终于 2016 年正式开课，至今已走过 10 年教学历程。</p>
+        <p>我希望通过本课程掌握从想法到实物的完整流程——包括 <strong>嵌入式开发</strong>、<strong>3D 设计</strong>、<strong>电子焊接</strong>、<strong>PCB 设计</strong> 等当代造物技术，提升动手能力和跨学科思维能力。正如课程前言所说："一名真正的创新者（创客），一个人就是一个跨学科小团队。"</p>
+        <div class="media-box">📷 个人照片 / 头像（可替换为实际图片）</div>
+      </div>
+    </section>
+
+    <!-- ─── 2. 什么是创客 ─── -->
+    <section class="section-card" id="s2">
+      <div class="card-header">
+        <div class="card-index c2">2</div>
+        <div class="card-title-group">
+          <div class="card-title">💡 什么是创客</div>
+          <div class="card-meta"><span>更新于 2026-06-10</span><span>概念</span><span>历史</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <p><strong>创客（Maker）</strong> 一词源于 Dale Dougherty 于 2005 年创办的 <strong>Make: 杂志</strong>。Dougherty 本想将其命名为 "Hack"，但当他问家里的孩子时，孩子们不太理解。最终他决定叫 <strong>Make:</strong> —— 一个所有人都容易理解的单词。他在创刊词中写道："不只是技术的消费者，我们都是 makers，我们把世界转化为我们的需求并且整合进我们的生活。" 从此，"Maker" 成为这类人的共同名字。</p>
+
+        <div class="highlight">
+          <strong>核心理念：</strong> 从想法 → 设计 → 原型 → 测试 → 迭代 → 成品
+        </div>
+
+        <div class="sub-section">
+          <h4>📜 造物与文明</h4>
+          <p>当你走进博物馆，你看到的是石器、陶罐、青铜器、铁器……人类使用各种材料制作有用物品的能力越来越强。可以说，<strong>造物的文明，一定程度上代表着人类的文明</strong>。造物活动本身，对人类而言意义极其重要。</p>
+        </div>
+
+        <div class="sub-section">
+          <h4>🏛️ 创客的四个核心流派</h4>
+          <p><strong>设计师</strong> — 源远流长，现代设计主要来自包豪斯（Bauhaus）。设计师天然就是创客，在设计教育中了解各种造物技术和材料是核心思想。代表贡献包括 Arduino 开发板和设计思维方法论。Arduino 于 2005 年诞生于意大利伊夫雷亚交互设计学院（IDII），旨在让设计师和艺术家能轻松使用电子原型。Arduino Uno 于 2010 年发布，至今仍是入门首选。</p>
+          <p><strong>Fablab</strong> — 2001 年由 MIT 比特与原子中心（CBA）的 Neil Gershenfeld 教授创立。Fablab 配备能够制造从原子尺度到建筑物尺度任意尺寸物体的设备，其标志性课程 <strong>MAS.863《如何制造（几乎）任何东西》</strong> 是 MIT 最受欢迎的课程之一。Fablab 网络遵循 "摩尔定律" 式的增长——数量大约每两年翻一番。本课程的主要源头正是 Fablab 的 How to make almost anything 课程。</p>
+          <p><strong>黑客</strong> — 以解决问题为导向的聪明方式。</p>
+          <p><strong>创客</strong> — 汇集 DIY 理念，希望按照自己的想法改变世界。</p>
+        </div>
+
+        <div class="sub-section">
+          <h4>🖨️ 造物运动的关键里程碑</h4>
+          <p><strong>RepRap 3D 打印机</strong> — 2004 年，英国巴斯大学的 Adrian Bowyer 受生物自我繁殖启发，提出 RepRap 概念——一种能打印自身大部分零件的低成本 3D 打印机，采用 GNU GPL 开源许可。2008 年 5 月，第一台完全由 RepRap 打印的"子代"机器问世，证明了自我复制理论。</p>
+          <p><strong>Thingiverse</strong> — 2008 年由 MakerBot 联合创始人创建，是全球最大的开源 3D 打印模型库，汇集超过 600 万个模型，秉承开源硬件理念。</p>
+          <p><strong>CNC 数控机床</strong> — 从 1952 年 MIT 研制出第一台数控机床原型，到 G 代码控制、CAM 软件集成，再到如今 AI 优化切削参数，实现了从"代码到实物"的精准映射——数字离散化与机械连续性的统一。</p>
+        </div>
+
+        <div class="sub-section">
+          <h4>🌐 主要创客社群</h4>
+          <p><strong>Instructables</strong>（2005-）— 全球最大的 DIY 项目分享平台，由 MIT 校友创立，2011 年被 Autodesk 收购。其核心是结构化的分步骤教程，涵盖技术、工坊、生活、美食、娱乐等大类。</p>
+          <p><strong>Hackaday</strong>（2004-）— 硬件黑客文化的早期布道者，每日发布全球硬件领域最新动态。其 Hackaday.io 平台汇集约 40 万注册用户和 3 万个技术项目。Hackaday Prize 被誉为"开放硬件领域的奥斯卡"。</p>
+          <p><strong>MakerWorld</strong>（2023-）— 由 Bambu Lab（拓竹科技）推出的模型共享社区，月访问量超 1500 万，已超越 Thingiverse 成为全球最活跃的 3D 模型站点。其 "一键打印" 体验和 AI 驱动工具极大降低了 3D 打印门槛。</p>
+          <p><strong>哔哩哔哩野生技术协会</strong>（2020-）— B 站知识区中侧重实践技能和工具使用的板块，聚集大量实用软件教学、设计制作 Workflow 等内容，形成了独特的弹幕互动式学习体验。</p>
+        </div>
+
+        <div class="sub-section">
+          <h4>🤖 AI、代码与实物</h4>
+          <p>当机床和计算机连接在一起时，一个从代码到实物的时代出现了。当 AI 可以流畅地编写代码时，一个 AI 创造实物的时代即将到来。3D 打印切片系统（Slicer）可视为增材制造领域的 CAM 软件，它将三维模型逆向解构为二维薄片的有序堆积，通过 G-code 指令控制打印机逐层成型。随着 AI 渗透，切片系统正从"几何分解器"进化为"制造智能体"——基于机器学习的预处理器能自动识别模型特征并调整参数。</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── 3. Git ─── -->
+    <section class="section-card" id="s3">
+      <div class="card-header">
+        <div class="card-index c3">3</div>
+        <div class="card-title-group">
+          <div class="card-title">🔧 Git — 版本控制与协作</div>
+          <div class="card-meta"><span>更新于 2026-06-10</span><span>版本控制</span><span>工具</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <p>写代码和写作一样，你会根据需求、技术、创意、学习、状态等各种原因不断修改，就会不断产生各种版本。如果是一个人，好像还好；但对于一个团队而言，如果某天早上收到三个同事各自修改的代码——里面可能改了多处、多个文件——想想就头皮发麻。<strong>版本控制工具</strong> 正是解决这一问题的关键。</p>
+
+        <div class="sub-section">
+          <h4>📖 版本控制简史</h4>
+          <p>上世纪七十年代，程序员开始意识到追踪代码变更的重要性。早期的 <strong>SCCS</strong> 和 <strong>RCS</strong> 像严谨的档案管理员，将每次修改记录在中央仓库中，但开发者必须排队申请修改权限。九十年代的 <strong>CVS</strong> 首次让多人可以同时检出代码，但服务器宕机则团队停滞。后来的 <strong>SVN</strong> 用原子提交完善了机制，但集中式的基因未被改写。</p>
+          <p><strong>真正的革命发生在 2005 年。</strong> Linux 内核项目因 BitKeeper 授权纠纷陷入困境，Linus Torvalds 一怒之下花了两周时间写出了 Git 的第一个版本。他的设计目标务实而冷酷：<strong>速度</strong>（内核代码库庞大，打一个补丁需要三十秒是不可接受的）、<strong>数据完整性</strong>（SHA-1 校验确保代码不被悄然损坏）、<strong>分布式自由</strong>（每个开发者拥有完整仓库副本，离线工作、本地分支、随心所欲的实验都成为可能）。</p>
+          <p>有趣的是，Torvalds 仅维护了 Git 四个月就交给 Junio Hamano，自己退居"休闲用户"，日常只用 merge、blame、log、commit、pull 五个命令。他坦言 Git 的流行完全出乎意料："我当时没意识到其他人也这么想要分布式工作流。"</p>
+        </div>
+
+        <div class="sub-section">
+          <h4>📌 核心概念</h4>
+          <p><strong>Repository（仓库）</strong> — 存储项目所有文件及其完整历史记录的存储空间。在 Git 中，创建一个仓库的方法是新建一个目录，执行 <code>git init</code>，目录中会生成一个 <code>.git</code> 隐藏文件夹，记录所有操作历史。</p>
+          <p><strong>Revision（版本）</strong> — 项目在特定时间点的完整快照，通过唯一的 SHA-1 哈希值标识。Git 中使用 <code>git commit</code> 提交一个版本。</p>
+          <p><strong>Branch（分支）</strong> — 独立的代码开发线路，指向特定提交的轻量级指针。允许多人并行开发不同功能，互不影响，最终可合并。Git 初始化时默认创建 <code>master</code>（或 <code>main</code>）分支。</p>
+          <p><strong>Remote Repository（远程仓库）</strong> — 托管在服务器上的 Git 仓库副本，用于团队协作和代码同步。通过 <code>git push</code> 上传本地更改，<code>git pull</code> 拉取他人更新。</p>
+        </div>
+
+        <div class="sub-section">
+          <h4>🌍 代码托管平台</h4>
+          <p>远程仓库需要团队成员都能访问，互联网是最方便的选项。全球著名的平台有 <strong>GitHub</strong>、<strong>Gitee（码云）</strong>、<strong>GitLab</strong> 等。本课程主要使用 <strong>Gitee</strong> 进行学习。</p>
+        </div>
+
+        <div class="sub-section">
+          <h4>⚙️ 实战操作</h4>
+          <p><strong>安装 Git（Windows）：</strong> 从国内镜像 <a href="https://registry.npmmirror.com/binary.html?path=git-for-windows/" target="_blank">npmmirror</a> 下载最新版安装包，安装时在 PATH 环境步骤务必选择 "Git from the command line"。安装完成后运行 <code>git --version</code> 验证。</p>
+          <p><strong>基础配置：</strong></p>
+          <div class="code-block">
+git config --global user.name "你的姓名"<br>
+git config --global user.email "你的邮箱@example.com"
+          </div>
+          <p><strong>建立远程仓库：</strong> 在 <a href="https://gitee.com" target="_blank">Gitee.com</a> 注册账号 → 点击「+」→「新建仓库」→ 填写仓库名称 → 勾选 README 初始化 → 创建。</p>
+          <p><strong>克隆到本地：</strong></p>
+          <div class="code-block">
+git clone https://gitee.com/用户名/仓库名.git<br>
+cd 仓库名
+          </div>
+          <p><strong>日常开发流程：</strong></p>
+          <div class="code-block">
+git status        # 查看文件状态<br>
+git add .         # 暂存所有更改<br>
+git commit -m "修改说明"  # 提交版本<br>
+git push          # 推送到远程仓库<br>
+git pull          # 拉取远程更新
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <h4>🎥 视频教程</h4>
+          <p>以下是本课程配套的 Git 操作视频教程：</p>
+          <div class="media-box">
+            <p><strong>📺 第零步：安装 Git</strong><br>
+            <a href="https://www.bilibili.com/video/BV1hupCz1EJy/" target="_blank">https://www.bilibili.com/video/BV1hupCz1EJy/</a></p>
+            <p style="margin-top:8px"><strong>📺 第一步：创建 Gitee 账号，新建远端仓库</strong><br>
+            <a href="https://www.bilibili.com/video/BV1xnpCzMELZ" target="_blank">https://www.bilibili.com/video/BV1xnpCzMELZ</a></p>
+            <p style="margin-top:8px"><strong>📺 第二步：Clone 到本地，与远端仓库同步</strong><br>
+            <a href="https://www.bilibili.com/video/BV1v7pkznES9" target="_blank">https://www.bilibili.com/video/BV1v7pkznES9</a></p>
+            <p style="margin-top:8px"><strong>📺 第三步：与他人协同工作</strong><br>
+            <a href="https://www.bilibili.com/video/BV1tepkzzEEu" target="_blank">https://www.bilibili.com/video/BV1tepkzzEEu</a></p>
+          </div>
+        </div>
+
+        <div class="media-box">📸 Git 操作截图 / Gitee 仓库截图</div>
+      </div>
+    </section>
+
+    <!-- ─── 4. 3D设计 & 3D打印 ─── -->
+    <section class="section-card" id="s4">
+      <div class="card-header">
+        <div class="card-index c4">4</div>
+        <div class="card-title-group">
+          <div class="card-title">🖨️ 3D 设计 &amp; 3D 打印</div>
+          <div class="card-meta"><span>更新于 2026-06-10</span><span>建模</span><span>制造</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>3D 设计是使用计算机辅助设计（CAD）软件创建三维模型的过程。常用的建模软件包括 <strong>Fusion 360</strong>、<strong>Tinkercad</strong>、<strong>Blender</strong> 等。</p>
+        <p>3D 打印则将这些数字模型转化为实物。它是一种增材制造技术，通过逐层堆叠材料来构建物体。</p>
+        <p><strong>学习要点：</strong></p>
+        <ul class="bullet-list">
+          <li>草图绘制与拉伸、旋转等基础操作</li>
+          <li>装配体设计与配合关系</li>
+          <li>切片软件参数设置（层高、填充率、支撑等）</li>
+          <li>打印机调试与常见问题处理</li>
+        </ul>
+        <div class="media-box">📐 3D 模型截图 / 打印成品照片</div>
+      </div>
+    </section>
+
+    <!-- ─── 5. 电子焊接 ─── -->
+    <section class="section-card" id="s5">
+      <div class="card-header">
+        <div class="card-index c5">5</div>
+        <div class="card-title-group">
+          <div class="card-title">⚡ 电子焊接</div>
+          <div class="card-meta"><span>更新于 2026-06-10</span><span>硬件</span><span>工艺</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>电子焊接是将电子元器件通过熔化的焊料连接在电路板上的工艺。它是硬件制作中最基本也最重要的技能之一。</p>
+        <p><strong>焊接基本步骤：</strong></p>
+        <ol class="step-list">
+          <li>准备烙铁、焊锡丝、助焊剂和元件</li>
+          <li>加热焊盘和元件引脚</li>
+          <li>送入焊锡丝形成均匀焊点</li>
+          <li>检查焊点是否饱满、光亮、无虚焊</li>
+        </ol>
+        <p><strong>安全注意事项：</strong> 焊接时应在通风环境下操作，避免吸入焊锡烟雾；注意烙铁高温烫伤。</p>
+        <div class="media-box">🔌 焊接作品照片 / 焊接过程视频</div>
+      </div>
+    </section>
+
+    <!-- ─── 6. 嵌入式计算 ─── -->
+    <section class="section-card" id="s6">
+      <div class="card-header">
+        <div class="card-index c6">6</div>
+        <div class="card-title-group">
+          <div class="card-title">💻 嵌入式计算</div>
+          <div class="card-meta"><span>更新于 2026-06-10</span><span>编程</span><span>硬件</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>嵌入式计算是指将微控制器（如 <strong>Arduino</strong>、<strong>ESP32</strong>）嵌入到设备中，通过编程控制传感器、执行器等外设，实现特定的功能。</p>
+        <p><strong>典型工作流程：</strong></p>
+        <ul class="bullet-list">
+          <li>传感器数据采集（温度、湿度、距离等）</li>
+          <li>数据处理与逻辑判断</li>
+          <li>控制输出（LED、电机、蜂鸣器等）</li>
+          <li>通信（串口、WiFi、蓝牙）</li>
+        </ul>
+        <p>编程语言以 C/C++（Arduino IDE）或 MicroPython 为主，配合丰富的开源库可以快速实现原型验证。</p>
+        <div class="media-box">📟 电路连接图 / 运行演示视频</div>
+      </div>
+    </section>
+
+    <!-- ─── 7. 中期创客项目 ─── -->
+    <section class="section-card" id="s7">
+      <div class="card-header">
+        <div class="card-index c7">7</div>
+        <div class="card-title-group">
+          <div class="card-title">🚀 中期创客项目</div>
+          <div class="card-meta"><span>更新于 2026-06-10</span><span>项目</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="sub-section">
+          <h4>👥 团队介绍</h4>
+          <p>团队成员：xxx、xxx、xxx（待补充）。我们各自发挥所长，涵盖硬件设计、软件开发和结构设计等领域。</p>
+        </div>
+        <div class="sub-section">
+          <h4>⚙️ 项目简介</h4>
+          <p>中期项目旨在综合运用前阶段所学技能，完成一个具有一定功能的创客作品。项目主题待定 / 已确定。</p>
+        </div>
+        <div class="sub-section">
+          <h4>📋 制作过程</h4>
+          <ol class="step-list">
+            <li>需求分析与方案设计</li>
+            <li>元器件选型与采购</li>
+            <li>硬件搭建与焊接</li>
+            <li>软件编程与调试</li>
+            <li>外壳设计与 3D 打印</li>
+            <li>整机联调与测试</li>
+          </ol>
+        </div>
+        <div class="sub-section">
+          <h4>🎬 成果演示</h4>
+          <div class="media-box">🎥 项目演示视频 / 实物照片 / 效果图</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 8. PCB设计 ─── -->
+    <section class="section-card" id="s8">
+      <div class="card-header">
+        <div class="card-index c8">8</div>
+        <div class="card-title-group">
+          <div class="card-title">📐 PCB 设计</div>
+          <div class="card-meta"><span>更新于 2026-06-10</span><span>硬件</span><span>设计</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>PCB（Printed Circuit Board，印制电路板）是电子元器件的物理载体和电气连接平台。PCB 设计是将原理图转化为实际板图的过程。</p>
+        <p>常用设计软件：<strong>Altium Designer</strong>、<strong>KiCad</strong>、<strong>EasyEDA</strong>（立创EDA）。</p>
+        <p><strong>设计流程：</strong></p>
+        <ul class="bullet-list">
+          <li>原理图设计：绘制元件符号并连接网络</li>
+          <li>PCB 布局：安排元件位置，优化走线</li>
+          <li>布线：连接各网络，注意信号完整性和电源完整性</li>
+          <li>导出 Gerber 文件，发往 PCB 厂家生产</li>
+        </ul>
+        <div class="media-box">📄 原理图 / PCB 布局图 / 打样成品照片</div>
+      </div>
+    </section>
+
+    <!-- ─── 9. 设计思维 ─── -->
+    <section class="section-card" id="s9">
+      <div class="card-header">
+        <div class="card-index c9">9</div>
+        <div class="card-title-group">
+          <div class="card-title">🧠 设计思维</div>
+          <div class="card-meta"><span>更新于 2026-06-10</span><span>方法论</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p><strong>设计思维（Design Thinking）</strong> 是一种以人为本的创新方法论，强调通过同理心、创意发想和快速迭代来解决复杂问题。</p>
+        <p><strong>五大阶段：</strong></p>
+        <ol class="step-list">
+          <li><strong>同理心（Empathize）</strong> — 理解用户需求与痛点</li>
+          <li><strong>定义（Define）</strong> — 明确问题陈述</li>
+          <li><strong>构思（Ideate）</strong> — 头脑风暴，产生多种解决方案</li>
+          <li><strong>原型（Prototype）</strong> — 将想法快速实现为可测试的原型</li>
+          <li><strong>测试（Test）</strong> — 收集反馈，迭代改进</li>
+        </ol>
+        <p>设计思维不仅适用于产品开发，也可以应用于日常生活中的问题解决。</p>
+      </div>
+    </section>
+
+    <!-- ─── 10. 期末创新项目 ─── -->
+    <section class="section-card" id="s10">
+      <div class="card-header">
+        <div class="card-index c10">10</div>
+        <div class="card-title-group">
+          <div class="card-title">🏆 期末创新项目</div>
+          <div class="card-meta"><span>更新于 2026-06-10</span><span>项目</span><span>总结</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="sub-section">
+          <h4>👥 团队介绍</h4>
+          <p>团队成员：xxx、xxx、xxx（待补充）。期末项目将综合本学期所学的全部技能。</p>
+        </div>
+        <div class="sub-section">
+          <h4>💡 项目概述</h4>
+          <p>期末创新项目是一个开放式的创客作品，要求从实际问题出发，运用设计思维和工程技术，完成从概念到实物的完整流程。</p>
+        </div>
+        <div class="sub-section">
+          <h4>📋 制作过程</h4>
+          <ol class="step-list">
+            <li>选题与需求调研</li>
+            <li>方案设计与评审</li>
+            <li>硬件电路设计与 PCB 打样</li>
+            <li>软件系统开发</li>
+            <li>结构设计与 3D 打印</li>
+            <li>系统集成与联调</li>
+            <li>测试优化与 Bug 修复</li>
+            <li>展示准备</li>
+          </ol>
+        </div>
+        <div class="sub-section">
+          <h4>🎬 成果演示</h4>
+          <div class="media-box">🎥 项目演示视频 / 实物照片 / 答辩 PPT</div>
+        </div>
+        <div class="sub-section">
+          <h4>📝 总结与反思</h4>
+          <p>（待完成）</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>⚡ 创客成长日志</h3>
+          <p>从零开始的创客之旅。记录每一次学习、每一次焊接、每一行代码、每一个从无到有的作品。</p>
+        </div>
+        <div class="footer-col">
+          <h4>快速导航</h4>
+          <ul>
+            <li><a href="#s1">个人简介</a></li>
+            <li><a href="#s2">什么是创客</a></li>
+            <li><a href="#s3">Git</a></li>
+            <li><a href="#s4">3D 设计 &amp; 打印</a></li>
+            <li><a href="#s5">电子焊接</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+          <ul>
+            <li><a href="#s6">嵌入式计算</a></li>
+            <li><a href="#s7">中期创客项目</a></li>
+            <li><a href="#s8">PCB 设计</a></li>
+            <li><a href="#s9">设计思维</a></li>
+            <li><a href="#s10">期末创新项目</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 创客成长日志</span>
+        <span>使用 Git + Gitee 进行版本管理 · 保留所有权利</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const nav=document.getElementById('nav');
+      const toggle=document.getElementById('navToggle');
+      const links=document.getElementById('navLinks');
+      const sections=document.querySelectorAll('.section-card');
+
+      // Nav scroll shadow
+      let ticking=false;
+      window.addEventListener('scroll',function(){
+        if(!ticking){requestAnimationFrame(function(){nav.classList.toggle('scrolled',window.scrollY>20);ticking=false});ticking=true}
+      });
+
+      // Mobile toggle
+      toggle.addEventListener('click',function(){
+        const open=links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded',open);
+      });
+      links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');toggle.setAttribute('aria-expanded','false')})});
+
+      // Scroll-triggered reveal
+      if('IntersectionObserver'in window){
+        var obs=new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+          })
+        },{threshold:0.1});
+        sections.forEach(function(s){obs.observe(s)})
+      }else{sections.forEach(function(s){s.classList.add('visible')})}
+
+      // Active nav link
+      var navLinks=links.querySelectorAll('a');
+      window.addEventListener('scroll',function(){
+        var cur='';
+        sections.forEach(function(s){
+          var top=s.getBoundingClientRect().top;
+          if(top<200)cur=s.getAttribute('id')
+        });
+        navLinks.forEach(function(a){
+          a.classList.toggle('active',a.getAttribute('href')==='#'+cur)
+        })
+      })
+    })();
+  </script>
+</body>
+</html>
