@@ -1,6 +1,6 @@
 # 从代码到实物 — LINYA515的创客日志
 
-> Maker Learning Log @ 创客空间
+> Maker Learning Log · 创客空间
 
 <div align="center">
   <img src="html/images/4.3D打印/IMG_5478.JPG" width="240" style="border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15)" alt="3D 打印实践">
