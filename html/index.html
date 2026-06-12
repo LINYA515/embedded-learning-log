@@ -165,28 +165,22 @@ a:hover, a:link, a:visited, a:active, a:focus {
   position: relative;
   width: 130px; height: 130px;
   margin: 0 auto 10px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--gradient);
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+  box-shadow: 0 0 24px rgba(189, 52, 254, .35);
 }
 .logo {
   width: 100%; height: 100%;
   border-radius: 50%;
   background-size: cover;
   background-position: center;
-  position: relative;
-  z-index: 1;
-  border: 3px solid transparent;
-  background-clip: padding-box;
   cursor: pointer;
   transition: transform .3s ease;
-}
-.logo::before {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  background: var(--gradient);
-  background-size: 200% 200%;
-  animation: gradient-shift 4s ease infinite;
-  z-index: -1;
+  display: block;
+  border: 2px solid var(--bg_color);
 }
 .logo:hover { transform: scale(1.05); }
 
