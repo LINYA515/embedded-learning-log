@@ -754,6 +754,78 @@ html[data-theme="Light"] .switch-handle {
   transform: translate(-50%, -50%) scale(1.1);
 }
 .video-card .play-btn svg { width: 22px; height: 22px; fill: #fff; margin-left: 3px; }
+.video-card-sm { max-width: 420px; aspect-ratio: 16/9; max-height: 240px; }
+.video-card-sm video { aspect-ratio: 16/9; object-fit: cover; height: 100%; }
+
+/* Mixed media layout (1 hero + 4 thumbs) */
+.media-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.media-main {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg_color);
+  aspect-ratio: 4/3;
+  cursor: pointer;
+}
+.media-main img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s cubic-bezier(.23,1,.32,1);
+}
+.media-main:hover img { transform: scale(1.06); }
+.media-main .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(189,52,254,.4), rgba(65,209,255,.4));
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity .25s ease;
+  backdrop-filter: blur(2px);
+}
+.media-main:hover .overlay { opacity: 1; }
+.media-main .overlay svg { width: 28px; height: 28px; color: #fff; }
+.media-thumbs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+}
+.media-thumbs .gallery-item {
+  aspect-ratio: 1;
+}
+.media-wide {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg_color);
+  aspect-ratio: 16/6;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.media-wide img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s cubic-bezier(.23,1,.32,1);
+}
+.media-wide:hover img { transform: scale(1.04); }
+.media-wide .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(189,52,254,.4), rgba(65,209,255,.4));
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity .25s ease;
+  backdrop-filter: blur(2px);
+}
+.media-wide:hover .overlay { opacity: 1; }
+.media-wide .overlay svg { width: 24px; height: 24px; color: #fff; }
 
 /* ===== Links ===== */
 .link-list { list-style: none; margin-top: 8px; }
@@ -926,6 +998,7 @@ footer p { margin: 2px 0; }
 @media (max-width: 600px) {
   .projectList { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr; }
+  .media-grid { grid-template-columns: 1fr; }
   .profile-wrap { flex-direction: column; align-items: center; text-align: center; }
   .welcome { font-size: 1.8rem; }
   .section-content { padding: 18px 16px; }
@@ -1322,7 +1395,7 @@ footer p { margin: 2px 0; }
       <div class="gallery-item" onclick="pop('images/5.焊接/4.JPG')"><img src="images/5.焊接/4.JPG" loading="lazy" alt="焊接过程"><div class="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
     </div>
     <h4>焊接演示视频</h4>
-    <div class="video-card" onclick="popVideo('images/5.焊接/demo.MP4')">
+    <div class="video-card video-card-sm" onclick="popVideo('images/5.焊接/demo.MP4')">
       <video src="images/5.焊接/demo.MP4" preload="metadata"></video>
       <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     </div>
@@ -1538,6 +1611,12 @@ footer p { margin: 2px 0; }
     <h4>项目成果</h4>
     <div class="gallery">
       <div class="gallery-item" onclick="pop('images/7.中期创客项目/IMG_5489.JPG')"><img src="images/7.中期创客项目/IMG_5489.JPG" loading="lazy" alt="小智 AI"><div class="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+      <div class="gallery-item" onclick="pop('images/7.中期创客项目/IMG_5512.JPG')"><img src="images/7.中期创客项目/IMG_5512.JPG" loading="lazy" alt="小智 AI 实物"><div class="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+    </div>
+    <h4>项目演示视频</h4>
+    <div class="video-card" onclick="popVideo('images/7.中期创客项目/demo.MP4')">
+      <video src="images/7.中期创客项目/demo.MP4" preload="metadata"></video>
+      <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     </div>
     <h4>参考资源</h4>
     <div class="ref-grid">
@@ -1562,6 +1641,28 @@ footer p { margin: 2px 0; }
       <span class="tag">蓝牙通信</span>
       <span class="tag">嵌入式</span>
       <span class="tag">产品设计</span>
+    </div>
+    <h4>项目成果</h4>
+    <div class="media-grid">
+      <div class="media-main" onclick="pop('images/11.期末项目/3967.JPG')">
+        <img src="images/11.期末项目/3967.JPG" loading="lazy" alt="智能门锁">
+        <div class="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+      </div>
+      <div class="media-thumbs">
+        <div class="gallery-item" onclick="pop('images/11.期末项目/IMG_5524.JPG')"><img src="images/11.期末项目/IMG_5524.JPG" loading="lazy" alt="PCB 细节"><div class="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+        <div class="gallery-item" onclick="pop('images/11.期末项目/IMG_5525.JPG')"><img src="images/11.期末项目/IMG_5525.JPG" loading="lazy" alt="结构细节"><div class="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+        <div class="gallery-item" onclick="pop('images/11.期末项目/IMG_5526.JPG')"><img src="images/11.期末项目/IMG_5526.JPG" loading="lazy" alt="装配过程"><div class="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+        <div class="gallery-item" onclick="pop('images/11.期末项目/IMG_5527.JPG')"><img src="images/11.期末项目/IMG_5527.JPG" loading="lazy" alt="成品展示"><div class="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+      </div>
+    </div>
+    <div class="media-wide" onclick="pop('images/11.期末项目/IMG_5528.JPG')">
+      <img src="images/11.期末项目/IMG_5528.JPG" loading="lazy" alt="细节特写">
+      <div class="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+    </div>
+    <h4>产品演示视频</h4>
+    <div class="video-card" onclick="popVideo('images/11.期末项目/3966.MP4')">
+      <video src="images/11.期末项目/3966.MP4" preload="metadata"></video>
+      <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     </div>
     <h4>资料下载</h4>
     <ul class="link-list">
