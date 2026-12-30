@@ -3,7 +3,7 @@
 > Maker Learning Log · 创客空间
 
 <div align="center">
-  <img src="html/images/4.3D打印/IMG_5478.JPG" width="100%" style="max-width:720px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15)" alt="3D 打印实践">
+  <img src="html/images/homepage.png" width="100%" style="max-width:720px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15)" alt="创客日志网页首页，展示学习时间线、课程板块和项目作品">
 </div>
 
 本仓库记录了我在创客空间的学习与实践之路，涵盖从 **Git 版本控制**、**3D 打印**、**电子焊接** 到 **嵌入式开发**、**PCB 设计**、**激光切割** 等完整创客技能树。
